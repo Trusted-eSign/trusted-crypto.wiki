@@ -1,3 +1,12 @@
+<style>
+.markdown-body {
+    font-family: "Helvetica Neue",Helvetica,"Segoe UI",Arial,freesans,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+    font-size: 12px;
+    line-height: 1.6;
+    word-wrap: break-word;
+}
+</style>
+
 # Планируемый функционал модуля trustred-crypto
 
 ## [Crypto Store:](https://github.com/Digt/trusted-crypto/wiki/Crypto-Store)
