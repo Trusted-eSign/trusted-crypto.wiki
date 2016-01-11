@@ -1,6 +1,6 @@
 # Планируемый функционал модуля trustred-crypto
 
-## Crypto Store:
+## [Crypto Store](https://github.com/Digt/trusted-crypto/wiki/Crypto-Store):
 
 - Создание/инициализация системного (файлового) хранилища криптографических объектов.
 - Инициализация хранилища Windows MS Crypto.
