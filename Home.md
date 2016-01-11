@@ -1,4 +1,4 @@
-<p style="font-size: 12px;"># Планируемый функционал модуля trustred-crypto<p>
+<h1 style="font-size: 12px;"># Планируемый функционал модуля trustred-crypto</h1>
 
 ## [Crypto Store:](https://github.com/Digt/trusted-crypto/wiki/Crypto-Store)
 
