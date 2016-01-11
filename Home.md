@@ -5,6 +5,7 @@
     line-height: 1.6;
     word-wrap: break-word;
 }
+h1   {color:blue;}
 </style>
 
 # Планируемый функционал модуля trustred-crypto
