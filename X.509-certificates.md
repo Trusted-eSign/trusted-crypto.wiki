@@ -1,12 +1,14 @@
 # Чтение сертификата
 
-`int certificateLoad(const char *filename, pubKeyDataFormat format)` 
+`int certificateLoad(const char *filename, pubKeyDataFormat format)`
+ 
 Функция осуществляет чтение сертификата из файла по полному пути filename и сохраняет его в качестве внутреннего объекта класса Certificate (структура X509 OpenSSL).
 filename - указатель на полный путь к файлу сертификата.
 format - формат представления сертификата. Формат предполагает наличие трех значений: pubKeyFormatUnknown - формат сертификата неизвестен (задан по умолчанию), pubKeyFormatPEM - формат BASE64, pubKeyFormatDER - текстовое представление. В случае неизвестного формата происходит последовательная проверка на соответствие формату PEM, затем на соответствие формату DER.
 Результат: 0 в случае успешного чтения, в противном случае - отрицательное значение.
 
-`int certificateLoadMemory(const unsigned char *data, int dataSize, pubKeyDataFormat format)` 
+`int certificateLoadMemory(const unsigned char *data, int dataSize, pubKeyDataFormat format)`
+ 
 Функция осуществляет чтение сертификата из бинарного буфера data и сохраняет его в качестве внутреннего объекта класса Certificate.
 data - указатель на двоичный буфер, содержащий сертификат публичного ключа.
 dataSize - длина буфера data.
@@ -14,6 +16,7 @@ format - формат представления сертификата (pubKeyF
 Результат: 0 в случае успешного чтения, в противном случае - отрицательное значение.
 
 `int certificateLoadBIO(BIO *bio, pubKeyDataFormat format) `
+
 Функция осуществляет чтение сертификата из BIO OpenSSL и сохраняет его в качестве внутреннего объекта класса Certificate.
 bio - указатель структуру BIO OpenSSL.
 format - формат представления сертификата (pubKeyFormatUnknown, pubKeyFormatPEM или pubKeyFormatDER).
