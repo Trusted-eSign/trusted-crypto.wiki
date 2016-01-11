@@ -22,10 +22,10 @@
 |---|---|
 | [certificateLoad](#certificateLoad) | Чтение сертификата из файла |
 | [certificateLoadMemory](#certificateLoadMemory) | Чтение сертификата из буфера (памяти) |
-| [certificateLoadBIO](#certificateLoadBIO) | Чтение сертификата из BIO |
+| [certificateLoadBIO](#certificateLoadBIO) | Чтение сертификата из BIO (OpenSSL) |
 | [certificateSave](#certificateSave) | Сохранение сертификата в файл |
 | [certificateSaveMemory](#certificateSaveMemory) | Сохранение сертификата в буфер (память) |
-| [certificateSaveBIO](#certificateSaveBIO) | Сохранение сертификата в BIO |
+| [certificateSaveBIO](#certificateSaveBIO) | Сохранение сертификата в BIO (OpenSSL) |
 | [compare](#compare) | Сравнивает сертификаты |
 | [import](#import) | Загрузка сертификата из массива данных |
 | [export](#export) | Выгрузка сертификата в массив данных |
