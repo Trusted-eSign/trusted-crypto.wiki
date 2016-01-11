@@ -1,32 +1,3 @@
-# Чтение сертификата
-
-`int certificateLoad(const char *filename, pubKeyDataFormat format)`
- 
-Функция осуществляет чтение сертификата из файла по полному пути filename и сохраняет его в качестве внутреннего объекта класса Certificate (структура X509 OpenSSL).
-filename - указатель на полный путь к файлу сертификата.
-format - формат представления сертификата. Формат предполагает наличие трех значений: pubKeyFormatUnknown - формат сертификата неизвестен (задан по умолчанию), pubKeyFormatPEM - формат BASE64, pubKeyFormatDER - текстовое представление. В случае неизвестного формата происходит последовательная проверка на соответствие формату PEM, затем на соответствие формату DER.
-Результат: 0 в случае успешного чтения, в противном случае - отрицательное значение.
-
-`int certificateLoadMemory(const unsigned char *data, int dataSize, pubKeyDataFormat format)`
- 
-Функция осуществляет чтение сертификата из бинарного буфера data и сохраняет его в качестве внутреннего объекта класса Certificate.
-data - указатель на двоичный буфер, содержащий сертификат публичного ключа.
-dataSize - длина буфера data.
-format - формат представления сертификата (pubKeyFormatUnknown, pubKeyFormatPEM или pubKeyFormatDER).
-Результат: 0 в случае успешного чтения, в противном случае - отрицательное значение.
-
-`int certificateLoadBIO(BIO *bio, pubKeyDataFormat format) `
-
-Функция осуществляет чтение сертификата из BIO OpenSSL и сохраняет его в качестве внутреннего объекта класса Certificate.
-bio - указатель структуру BIO OpenSSL.
-format - формат представления сертификата (pubKeyFormatUnknown, pubKeyFormatPEM или pubKeyFormatDER).
-Результат: 0 в случае успешного чтения, в противном случае - отрицательное значение.
-
-
-
-
-# Разбор содержимого сертификата
-
 ## Класс Certificate
 
 ### Свойства
@@ -49,11 +20,42 @@ format - формат представления сертификата (pubKeyF
 
 | Название | Описание |
 |---|---|
+| [certificateLoad](#certificateLoad) | Чтение сертификата из файла |
+| [certificateLoadMemory](#certificateLoadMemory) | Чтение сертификата из буфера |
+| [certificateLoadBIO](#certificateLoadBIO) | Чтение сертификата из BIO |
 | [compare](#compare) | Сравнивает сертификаты |
 | [import](#import) | Загрузка сертификата из массива данных |
 | [export](#export) | Выгрузка сертификата в массив данных |
-| [load](#load) | Загрузка сертификата из файла |
 | [save](#save) | Выгрузка сертификата в файл |
+
+### Чтение сертификата
+
+**`int certificateLoad(const char *filename, pubKeyDataFormat format)`**
+ 
+<p>Функция осуществляет чтение сертификата из файла по полному пути filename и сохраняет его в качестве внутреннего объекта класса Certificate (структура X509 OpenSSL).</p>
+`filename` - указатель на полный путь к файлу сертификата.
+`format` - формат представления сертификата. Формат предполагает наличие трех значений: pubKeyFormatUnknown - формат сертификата неизвестен (задан по умолчанию), pubKeyFormatPEM - формат BASE64, pubKeyFormatDER - текстовое представление. В случае неизвестного формата происходит последовательная проверка на соответствие формату PEM, затем на соответствие формату DER.
+`Результат`: 0 в случае успешного чтения, в противном случае - отрицательное значение.
+
+**`int certificateLoadMemory(const unsigned char *data, int dataSize, pubKeyDataFormat format)`**
+ 
+Функция осуществляет чтение сертификата из бинарного буфера data и сохраняет его в качестве внутреннего объекта класса Certificate.
+`data` - указатель на двоичный буфер, содержащий сертификат публичного ключа.
+`dataSize` - длина буфера data.
+`format` - формат представления сертификата (pubKeyFormatUnknown, pubKeyFormatPEM или pubKeyFormatDER).
+`Результат`: 0 в случае успешного чтения, в противном случае - отрицательное значение.
+
+**`int certificateLoadBIO(BIO *bio, pubKeyDataFormat format) `**
+
+Функция осуществляет чтение сертификата из BIO OpenSSL и сохраняет его в качестве внутреннего объекта класса Certificate.
+`bio` - указатель структуру BIO OpenSSL.
+`format` - формат представления сертификата (pubKeyFormatUnknown, pubKeyFormatPEM или pubKeyFormatDER).
+`Результат`: 0 в случае успешного чтения, в противном случае - отрицательное значение.
+
+
+
+
+
 
 #### compare
 
