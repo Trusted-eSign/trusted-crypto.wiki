@@ -21,8 +21,11 @@
 | Название | Описание |
 |---|---|
 | [certificateLoad](#certificateLoad) | Чтение сертификата из файла |
-| [certificateLoadMemory](#certificateLoadMemory) | Чтение сертификата из буфера |
+| [certificateLoadMemory](#certificateLoadMemory) | Чтение сертификата из буфера (памяти) |
 | [certificateLoadBIO](#certificateLoadBIO) | Чтение сертификата из BIO |
+| [certificateSave](#certificateSave) | Сохранение сертификата в файл |
+| [certificateSaveMemory](#certificateSaveMemory) | Сохранение сертификата в буфер (память) |
+| [certificateSaveBIO](#certificateSaveBIO) | Сохранение сертификата в BIO |
 | [compare](#compare) | Сравнивает сертификаты |
 | [import](#import) | Загрузка сертификата из массива данных |
 | [export](#export) | Выгрузка сертификата в массив данных |
@@ -52,8 +55,26 @@
 `format` - формат представления сертификата (pubKeyFormatUnknown, pubKeyFormatPEM или pubKeyFormatDER).
 `Результат`: 0 в случае успешного чтения, в противном случае - отрицательное значение.
 
+### Сохранение сертификата
 
+**`int certificateSave(const char *filename, pubKeyDataFormat format)`** 
+Функция осуществляет сохранение сертификата в файл.
+`filename` - указатель на полный путь к файлу сертификата. Если файл отсутствует в указанном каталоге, то он будет создан или перезаписан.
+`format` - формат представления сертификата. Формат предполагает наличие двух значений: pubKeyFormatPEM - формат BASE64 (задан по умолчанию), pubKeyFormatDER - текстовое представление.
+`Результат`: 0 в случае успешного сохранения, в противном случае - отрицательное значение.
 
+**`int certificateSaveMemory(unsigned char *data, int dataSize, pubKeyDataFormat format)`** 
+Функция осуществляет сохранение сертификата в бинарный буфер data.
+`data` - указатель на двоичный буфер, в который сохраняется сертификат публичного ключа.
+`dataSize` - длина буфера data.
+`format` - формат представления сертификата (pubKeyFormatPEM или pubKeyFormatDER).
+`Результат`: 0 в случае успешного сохранения, в противном случае - отрицательное значение.
+
+**`int certificateSaveBIO(BIO *bio, pubKeyDataFormat format)`** 
+Функция осуществляет сохранение сертификата в BIO OpenSSL.
+`bio` - указатель структуру BIO OpenSSL.
+`format` - формат представления сертификата (pubKeyFormatPEM или pubKeyFormatDER).
+`Результат`: 0 в случае успешного сохранения, в противном случае - отрицательное значение.
 
 
 
