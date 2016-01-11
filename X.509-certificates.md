@@ -24,7 +24,7 @@
 |---|---|
 | [compare](#compare) | Сравнивает сертификаты |
 | [import](#import) | Загрузка сертификата из массива данных |
-| export | Выгрузка сертификата в массив данных |
+| [export](#export) | Выгрузка сертификата в массив данных |
 | load | Загрузка сертификата из файла |
 | save | Выгрузка сертификата в файл |
 
@@ -57,7 +57,7 @@ Certificate.import(buf: Buffer)
 
 *Параметры*
 
-`buf` - массив данных с DER представлением X509 сертификата
+`buf` - массив данных с DER представлением X509 сертификата ([RFC5280](https://tools.ietf.org/html/rfc5280))
 
 ```
 static Certificate.import(buf: Buffer): Certificate
@@ -65,8 +65,20 @@ static Certificate.import(buf: Buffer): Certificate
 
 *Параметры*
 
-`buf` - массив данных с DER представлением X509 сертификата
+`buf` - массив данных с DER представлением X509 сертификата ([RFC5280](https://tools.ietf.org/html/rfc5280))
 
 *Результат*
 
 Новый экземпляр сертификата
+
+#### export
+
+Выгрузка сертификата в массив данных
+
+```
+Certificate.export(): Buffer
+```
+
+*Результат*
+
+Массив данных представляющий сертификат в DER X509 ([RFC5280](https://tools.ietf.org/html/rfc5280))
