@@ -1,6 +1,6 @@
 # Планируемый функционал модуля trustred-crypto
 
-## [Crypto Store](https://github.com/Digt/trusted-crypto/wiki/Crypto-Store):
+## [Crypto Store:](https://github.com/Digt/trusted-crypto/wiki/Crypto-Store)
 
 - Создание/инициализация системного (файлового) хранилища криптографических объектов.
 - Инициализация хранилища Windows MS Crypto.
@@ -32,7 +32,7 @@
 - Создание новой ключевой пары.
 - Экспорт/импорт ключей в формат PKCS#12, PKCS#8, PKCS#5. 
 
-## X.509 certificates:
+## [X.509 certificates:](https://github.com/Digt/trusted-crypto/wiki/X.509-certificates)
 - Разбор содержимого сертификата X.509.
 - Получение/установка любых значений сертификата.
 - Создание нового X.509 сертификата (в т.ч. самоподписанного).
