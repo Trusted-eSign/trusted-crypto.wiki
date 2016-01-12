@@ -30,20 +30,26 @@
 
 
 #### Реализация С++
-int certificateLoad(const std:string filename, DataFormat format) - чтение сертификата из файла
-int certificateLoadMemory(const std:string data, DataFormat format) - чтение сертификата из памяти
-int certificateLoadBIO(BIO *bio, DataFormat format)  - чтение сертификата из BIO OpenSSL
-int certificateSave(std:string filename, DataFormat format) - сохранение сертификата в файл
-int certificateSaveMemory(std:string data, int dataSize, DataFormat format) - сохранение сертификата в память
-int certificateSaveBIO(BIO *bio, DataFormat format) - сохранение сертификата в BIO OpenSSL
+* `int certificateLoad(const std:string filename, DataFormat format)` - чтение сертификата из файла
+* `int certificateLoadMemory(const std:string data, DataFormat format)` - чтение сертификата из памяти
+* `int certificateLoadBIO(BIO *bio, DataFormat format)`  - чтение сертификата из BIO OpenSSL
+* `int certificateSave(std:string filename, DataFormat format)` - сохранение сертификата в файл
+* `int certificateSaveMemory(std:string data, int dataSize, DataFormat format)` - сохранение сертификата в память
+* `int certificateSaveBIO(BIO *bio, DataFormat format)` - сохранение сертификата в BIO OpenSSL
+* `std::string certificateHash(HashAlgorithm algorithm)` - вычисление значения хэша сертификата 
+* `bool Equals(Certificate* certificateOther)` - сравнение сертификатов по значению их хэша (SHA-1)
+
 
 #### Реализация JavaScript
-certificateLoad(filename : string, format : DataFormat) : number - чтение сертификата из файла
-certificateLoadMemory(data : string, format : DataFormat) : number - чтение сертификата из памяти
-certificateLoadBIO(bio : BIO, format : DataFormat)  : number - чтение сертификата из BIO OpenSSL
-certificateSave(filename : string, format : DataFormat) : number - сохранение сертификата в файл
-certificateSaveMemory(data : string, format : DataFormat) : number - сохранение сертификата в память
-certificateSaveBIO(bio : BIO, format : DataFormat) : number - сохранение сертификата в BIO OpenSSL
+* `certificateLoad(filename : string, format : DataFormat) : number` - чтение сертификата из файла
+* `certificateLoadMemory(data : string, format : DataFormat) : number` - чтение сертификата из памяти
+* `certificateLoadBIO(bio : BIO, format : DataFormat)  : number` - чтение сертификата из BIO OpenSSL
+* `certificateSave(filename : string, format : DataFormat) : number` - сохранение сертификата в файл
+* `certificateSaveMemory(data : string, format : DataFormat) : number` - сохранение сертификата в память
+* `certificateSaveBIO(bio : BIO, format : DataFormat) : number` - сохранение сертификата в BIO OpenSSL
+* `certificateHash(HashAlgorithm algorithm) : string` - вычисление значения хэша сертификата 
+* `Equals(certificateOther : Certificate) : boolean` - сравнение сертификатов по значению их хэша (SHA-1)
+
 
 ### Чтение сертификата
 
