@@ -47,7 +47,7 @@
 * `certificateSave(filename : string, format : DataFormat) : number` - сохранение сертификата в файл
 * `certificateSaveMemory(data : string, format : DataFormat) : number` - сохранение сертификата в память
 * `certificateSaveBIO(bio : BIO, format : DataFormat) : number` - сохранение сертификата в BIO OpenSSL
-* `certificateHash(HashAlgorithm algorithm) : string` - вычисление значения хэша сертификата 
+* `certificateHash(algorithm : HashAlgorithm) : string` - вычисление значения хэша сертификата 
 * `Equals(certificateOther : Certificate) : boolean` - сравнение сертификатов по значению их хэша (SHA-1)
 
 
