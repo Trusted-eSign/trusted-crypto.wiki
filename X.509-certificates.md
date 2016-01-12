@@ -4,55 +4,46 @@
 
 #### Реализация С++
 * `int getKeyUsages()` - возвращает набор флагов, задающих назначение ключа сертификата
-* `string getSerialNumber()` - возвращает серийный номер сертификата
+* `std::string getSerialNumber()` - возвращает серийный номер сертификата
 * `int getType()` - возвращает тип сертификата
-* `int getVersion()` - возвращает версию сертификата
-* `string getIssuerFriendlyName()` - возвращает пользовательское имя издателя сертификата
-* `string getIssuerName()` - возвращает полное имя владельца сертификата
+* `long getVersion()` - возвращает версию сертификата
+* `std::string getIssuerFriendlyName()` - возвращает пользовательское имя издателя сертификата
+* `std::string getIssuerName()` - возвращает полное имя владельца сертификата
+* `std::string subjectFriendlyName()` - возвращает пользовательское имя владельца сертификата
 * `int notBefore()` - возвращает время с которого сертификат считается действительным
-* `string notAfter()` - возвращает время до которого сертификат считается действительным
-* `string thumbprint()` - возвращает отпечаток сертификата
+* `std::string notAfter()` - возвращает время до которого сертификат считается действительным
+* `std::string thumbprint()` - возвращает отпечаток сертификата
 
 #### Реализация JavaScript
 * `get keyUsages() : number` - возвращает набор флагов, задающих назначение ключа сертификата
-* `serialNumber() : buffer` - возвращает серийный номер сертификата
+* `serialNumber() : Buffer` - возвращает серийный номер сертификата
 * `type() : number` - возвращает тип сертификата
 * `version() : number` - возвращает версию сертификата
 * `issuerFriendlyName() : string` - возвращает пользовательское имя издателя сертификата
 * `issuerName() : string` - возвращает полное имя издателя сертификата
 * `subjectFriendlyName() : string` - возвращает пользовательское имя владельца сертификата
-
-
-
-
-| Название | Тип | Описание |
-|---|---|---|
-| keyUsages | Number | Возвращает набор флагов задающих назначение ключа сертификата |
-| serialNumber | Buffer | Возвращает серийный номер сертификата |
-| type | Number | Возвращает тип сертификата |
-| version | Number | Возвращает версию сертификата |
-| issuerFriendlyName | String | Возвращает пользовательское имя издателя сертификата |
-| issuerName | String | Возвращает полное имя издателя сертификата |
-| subjectFriendlyName | String | Возвращает пользовательское имя владельца сертификата |
-| subjectName | String | Возвращает полное имя владельца сертификата |
-| notBefore | Date | Возвращает время с которого сертификат считается действительным |
-| notAfter | Date | Возвращает время до которого сертификат считается действительным |
-| thumbprint | Buffer | Возвращает отпечаток сертификата (алгоритм SHA-1) |
+* `notBefore() : Date` - возвращает время с которого сертификат считается действительным
+* `notAfter() : Date` - возвращает время до которого сертификат считается действительным
+* `thumbprint() : string` - возвращает отпечаток сертификата
 
 ### Методы
 
-| Название | Описание |
-|---|---|
-| [certificateLoad](#certificateLoad) | Чтение сертификата из файла |
-| [certificateLoadMemory](#certificateLoadMemory) | Чтение сертификата из буфера (памяти) |
-| [certificateLoadBIO](#certificateLoadBIO) | Чтение сертификата из BIO (OpenSSL) |
-| [certificateSave](#certificateSave) | Сохранение сертификата в файл |
-| [certificateSaveMemory](#certificateSaveMemory) | Сохранение сертификата в буфер (память) |
-| [certificateSaveBIO](#certificateSaveBIO) | Сохранение сертификата в BIO (OpenSSL) |
-| [compare](#compare) | Сравнивает сертификаты |
-| [import](#import) | Загрузка сертификата из массива данных |
-| [export](#export) | Выгрузка сертификата в массив данных |
-| [save](#save) | Выгрузка сертификата в файл |
+
+#### Реализация С++
+int certificateLoad(const std:string filename, DataFormat format) - чтение сертификата из файла
+int certificateLoadMemory(const std:string data, DataFormat format) - чтение сертификата из памяти
+int certificateLoadBIO(BIO *bio, DataFormat format)  - чтение сертификата из BIO OpenSSL
+int certificateSave(std:string filename, DataFormat format) - сохранение сертификата в файл
+int certificateSaveMemory(std:string data, int dataSize, DataFormat format) - сохранение сертификата в память
+int certificateSaveBIO(BIO *bio, DataFormat format) - сохранение сертификата в BIO OpenSSL
+
+#### Реализация JavaScript
+certificateLoad(filename : string, format : DataFormat) : number - чтение сертификата из файла
+certificateLoadMemory(data : string, format : DataFormat) : number - чтение сертификата из памяти
+certificateLoadBIO(bio : BIO, format : DataFormat)  : number - чтение сертификата из BIO OpenSSL
+certificateSave(filename : string, format : DataFormat) : number - сохранение сертификата в файл
+certificateSaveMemory(data : string, format : DataFormat) : number - сохранение сертификата в память
+certificateSaveBIO(bio : BIO, format : DataFormat) : number - сохранение сертификата в BIO OpenSSL
 
 ### Чтение сертификата
 
