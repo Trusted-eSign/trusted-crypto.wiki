@@ -28,7 +28,6 @@
 
 ### Методы
 
-
 #### Реализация С++
 * `int certificateLoad(const std:string filename, DataFormat format)` - чтение сертификата из файла
 * `int certificateLoadMemory(const std:string data, DataFormat format)` - чтение сертификата из памяти
@@ -38,7 +37,6 @@
 * `int certificateSaveBIO(BIO *bio, DataFormat format)` - сохранение сертификата в BIO OpenSSL
 * `std::string certificateHash(HashAlgorithm algorithm)` - вычисление значения хэша сертификата 
 * `bool Equals(Certificate* certificateOther)` - сравнение сертификатов по значению их хэша (SHA-1)
-
 
 #### Реализация JavaScript
 * `certificateLoad(filename : string, format : DataFormat) : number` - чтение сертификата из файла
@@ -50,61 +48,55 @@
 * `certificateHash(algorithm : HashAlgorithm) : string` - вычисление значения хэша сертификата 
 * `Equals(certificateOther : Certificate) : boolean` - сравнение сертификатов по значению их хэша (SHA-1)
 
-
 ### Чтение сертификата
 
-**`int certificateLoad(const char *filename, pubKeyDataFormat format)`**
+**`int certificateLoad(const std:string filename, DataFormat format)`**
  
 <p>Функция осуществляет чтение сертификата из файла по полному пути filename и сохраняет его в качестве внутреннего объекта класса Certificate (структура X509 OpenSSL).</p>
-`filename` - указатель на полный путь к файлу сертификата.
-`format` - формат представления сертификата. Формат предполагает наличие трех значений: pubKeyFormatUnknown - формат сертификата неизвестен (задан по умолчанию), pubKeyFormatPEM - формат BASE64, pubKeyFormatDER - текстовое представление. В случае неизвестного формата происходит последовательная проверка на соответствие формату PEM, затем на соответствие формату DER.
+`filename` - полный путь к файлу сертификата.
+`format` - формат представления сертификата. Формат предполагает наличие двух значений: PEM - формат BASE64, DER - текстовое представление.
 `Результат`: 0 в случае успешного чтения, в противном случае - отрицательное значение.
 
-**`int certificateLoadMemory(const unsigned char *data, int dataSize, pubKeyDataFormat format)`**
+**`int certificateLoadMemory(const std:string data, DataFormat format)`**
  
 Функция осуществляет чтение сертификата из бинарного буфера data и сохраняет его в качестве внутреннего объекта класса Certificate.
-`data` - указатель на двоичный буфер, содержащий сертификат публичного ключа.
-`dataSize` - длина буфера data.
-`format` - формат представления сертификата (pubKeyFormatUnknown, pubKeyFormatPEM или pubKeyFormatDER).
+`data` - двоичный буфер, содержащий сертификат публичного ключа.
+`format` - формат представления сертификата (PEM или DER).
 `Результат`: 0 в случае успешного чтения, в противном случае - отрицательное значение.
 
-**`int certificateLoadBIO(BIO *bio, pubKeyDataFormat format) `**
+**`int certificateLoadBIO(BIO *bio, DataFormat format)`**
 
 Функция осуществляет чтение сертификата из BIO OpenSSL и сохраняет его в качестве внутреннего объекта класса Certificate.
 `bio` - указатель структуру BIO OpenSSL.
-`format` - формат представления сертификата (pubKeyFormatUnknown, pubKeyFormatPEM или pubKeyFormatDER).
+`format` - формат представления сертификата (PEM или DER).
 `Результат`: 0 в случае успешного чтения, в противном случае - отрицательное значение.
 
 ### Сохранение сертификата
 
-**`int certificateSave(const char *filename, pubKeyDataFormat format)`** 
+**`int certificateSave(std:string filename, DataFormat format)`** 
 Функция осуществляет сохранение сертификата в файл.
-`filename` - указатель на полный путь к файлу сертификата. Если файл отсутствует в указанном каталоге, то он будет создан или перезаписан.
-`format` - формат представления сертификата. Формат предполагает наличие двух значений: pubKeyFormatPEM - формат BASE64 (задан по умолчанию), pubKeyFormatDER - текстовое представление.
+`filename` - полный путь к файлу сертификата. Если файл отсутствует в указанном каталоге, то он будет создан или перезаписан.
+`format` - формат представления сертификата. Формат предполагает наличие двух значений: PEM - формат BASE64 (задан по умолчанию), DER - текстовое представление.
 `Результат`: 0 в случае успешного сохранения, в противном случае - отрицательное значение.
 
-**`int certificateSaveMemory(unsigned char *data, int dataSize, pubKeyDataFormat format)`** 
+**`int certificateSaveMemory(std:string data, int dataSize, DataFormat format)`** 
 Функция осуществляет сохранение сертификата в бинарный буфер data.
-`data` - указатель на двоичный буфер, в который сохраняется сертификат публичного ключа.
-`dataSize` - длина буфера data.
-`format` - формат представления сертификата (pubKeyFormatPEM или pubKeyFormatDER).
+`data` - двоичный буфер, в который сохраняется сертификат публичного ключа.
+`format` - формат представления сертификата (PEM или DER).
 `Результат`: 0 в случае успешного сохранения, в противном случае - отрицательное значение.
 
-**`int certificateSaveBIO(BIO *bio, pubKeyDataFormat format)`** 
+**`int certificateSaveBIO(BIO *bio, DataFormat format)`** 
 Функция осуществляет сохранение сертификата в BIO OpenSSL.
 `bio` - указатель структуру BIO OpenSSL.
-`format` - формат представления сертификата (pubKeyFormatPEM или pubKeyFormatDER).
+`format` - формат представления сертификата (PEM или DER).
 `Результат`: 0 в случае успешного сохранения, в противном случае - отрицательное значение.
 
 ### Сравнение сертификатов
 
-**`array<unsigned char>*  certificateHash()`**
-Функция возвращает указатель на массив байт, содержащий значение хэша сертификата (используется алгоритм SHA1).
-`Результат`: указатель на массив, содержащий хэш, NULL - в противном случае.
-
-**`string certificateHashHexString()`**
-Функция возвращает строковое представление хэша сертификата в шестнадцатеричном виде (используется алгоритм SHA1).
-`Результат`: строка, содержащий хэш, пустая строка - в противном случае.
+**`std::string certificateHash(HashAlgorithm algorithm)`**
+Функция возвращает строку, содержащую значение хэша сертификата в HEX представлении.
+`algorithm` - имя алгоритма для вычисления значения хэша (SHA-1, SHA-256 и т.д.).
+`Результат`: строку, содержащую HEX представление хэша сертификата, пустую строку - в противном случае.
 
 **`bool Equals(Certificate* certificateOther)`**
 Функция сравнения двух сертификатов, внутреннего объекта класса Certificate и объекта из класса переданного через указатель.
