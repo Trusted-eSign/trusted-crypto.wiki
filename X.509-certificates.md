@@ -51,6 +51,7 @@
 ### Чтение сертификата
 
 **`int certificateLoad(const std:string filename, DataFormat format)`**
+**`certificateLoad(filename : string, format : DataFormat) : number`**
  
 <p>Функция осуществляет чтение сертификата из файла по полному пути filename и сохраняет его в качестве внутреннего объекта класса Certificate (структура X509 OpenSSL).</p>
 `filename` - полный путь к файлу сертификата.
@@ -58,6 +59,7 @@
 `Результат`: 0 в случае успешного чтения, в противном случае - отрицательное значение.
 
 **`int certificateLoadMemory(const std:string data, DataFormat format)`**
+**`certificateLoadMemory(data : string, format : DataFormat) : number`**
  
 Функция осуществляет чтение сертификата из бинарного буфера data и сохраняет его в качестве внутреннего объекта класса Certificate.
 `data` - двоичный буфер, содержащий сертификат публичного ключа.
