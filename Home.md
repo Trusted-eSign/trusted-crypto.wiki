@@ -19,7 +19,7 @@
 - Работа с форматами PKCS#12, PKCS#8, PKCS#5.
 - Работа с устройствами PKCS#11 как хранилищами.
 
-## [Key:](https://github.com/Digt/trusted-crypto/wiki/Keys)
+## [Key:](https://github.com/Digt/trusted-crypto/wiki/Key)
 
 - Разбор содержимого ключа.
 - Создание новой ключевой пары.
