@@ -33,7 +33,7 @@
 * `int certificateLoadMemory(const std:string data, DataFormat format)` - чтение сертификата из памяти
 * `int certificateLoadBIO(BIO *bio, DataFormat format)`  - чтение сертификата из BIO OpenSSL
 * `int certificateSave(std:string filename, DataFormat format)` - сохранение сертификата в файл
-* `int certificateSaveMemory(std:string data, int dataSize, DataFormat format)` - сохранение сертификата в память
+* `int certificateSaveMemory(std:string data, DataFormat format)` - сохранение сертификата в память
 * `int certificateSaveBIO(BIO *bio, DataFormat format)` - сохранение сертификата в BIO OpenSSL
 * `std::string certificateHash(HashAlgorithm algorithm)` - вычисление значения хэша сертификата 
 * `bool Equals(Certificate* certificateOther)` - сравнение сертификатов по значению их хэша (SHA-1)
@@ -67,6 +67,7 @@
 `Результат`: 0 в случае успешного чтения, в противном случае - отрицательное значение.
 
 **`int certificateLoadBIO(BIO *bio, DataFormat format)`**
+**`certificateLoadBIO(bio : BIO, format : DataFormat) : number`**
 
 Функция осуществляет чтение сертификата из BIO OpenSSL и сохраняет его в качестве внутреннего объекта класса Certificate.
 `bio` - указатель структуру BIO OpenSSL.
@@ -76,18 +77,24 @@
 ### Сохранение сертификата
 
 **`int certificateSave(std:string filename, DataFormat format)`** 
+**`certificateSave(filename : string, format : DataFormat) : number`** 
+
 Функция осуществляет сохранение сертификата в файл.
 `filename` - полный путь к файлу сертификата. Если файл отсутствует в указанном каталоге, то он будет создан или перезаписан.
 `format` - формат представления сертификата. Формат предполагает наличие двух значений: PEM - формат BASE64 (задан по умолчанию), DER - текстовое представление.
 `Результат`: 0 в случае успешного сохранения, в противном случае - отрицательное значение.
 
-**`int certificateSaveMemory(std:string data, int dataSize, DataFormat format)`** 
+**`int certificateSaveMemory(std:string data, DataFormat format)`** 
+**`certificateSaveMemory(data : string, DataFormat format) : number`**
+
 Функция осуществляет сохранение сертификата в бинарный буфер data.
 `data` - двоичный буфер, в который сохраняется сертификат публичного ключа.
 `format` - формат представления сертификата (PEM или DER).
 `Результат`: 0 в случае успешного сохранения, в противном случае - отрицательное значение.
 
 **`int certificateSaveBIO(BIO *bio, DataFormat format)`** 
+**`certificateSaveBIO(bio : BIO, format : DataFormat) : number`** 
+
 Функция осуществляет сохранение сертификата в BIO OpenSSL.
 `bio` - указатель структуру BIO OpenSSL.
 `format` - формат представления сертификата (PEM или DER).
@@ -96,11 +103,15 @@
 ### Сравнение сертификатов
 
 **`std::string certificateHash(HashAlgorithm algorithm)`**
+**`certificateHash(algorithm : HashAlgorithm) : string`**
+
 Функция возвращает строку, содержащую значение хэша сертификата в HEX представлении.
 `algorithm` - имя алгоритма для вычисления значения хэша (SHA-1, SHA-256 и т.д.).
 `Результат`: строку, содержащую HEX представление хэша сертификата, пустую строку - в противном случае.
 
 **`bool Equals(Certificate* certificateOther)`**
+**`Equals(certificateOther : Certificate) : boolean`**
+
 Функция сравнения двух сертификатов, внутреннего объекта класса Certificate и объекта из класса переданного через указатель.
 `certificateOther` - указатель на класс сертификата.
 `Результат`: true в случае совпадения хэшей сертификатов, false - в противном случае.
