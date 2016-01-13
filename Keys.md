@@ -11,7 +11,8 @@
 ### Методы
 
 #### Реализация С++
-* `EVP_PKEY pkeyGenerate()` - генерация ключа
+* `KEYPAIR pkeyGenerate(SigFormat sigformat, DataFormat format)` - генерация ключа
+
 
 
 #### Реализация JavaScript
