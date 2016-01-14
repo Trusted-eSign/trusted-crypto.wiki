@@ -27,4 +27,6 @@ _Пример:_
 ```
 var oid = new trusted.Pki.Oid("2.5.4.3");
 console.log(oid.longName); //commonName
+console.log(oid.shortName); //CN
+console.log(oid.value); //2.5.4.3
 ```
