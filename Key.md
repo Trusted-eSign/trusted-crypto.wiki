@@ -34,10 +34,6 @@ enum KeySize{1024,2048,4096}
 * `int pubkeySave(std::string filename, SigFormat sigformat, DataFormat format)` - сохранение публичного ключа в файл
 * `int pubkeySaveMemory(std::string data, SigFormat sigformat, DataFormat format)` - сохранение публичного ключа в память
 * `int pubkeySaveBIO(BIO* bio, SigFormat sigformat, DataFormat format)` - сохранение публичного ключа в BIO (OpenSSL)
-* `std::string privkeyDecodeDerToPem()` - декодирование ключа из DER в PEM формат
-* `std::string privkeyDecodePemToDer()` - декодирование ключа из PEM в DER формат
-* `std::string pubkeyDecodeDerToPem()` - декодирование ключа из DER в PEM формат
-* `std::string pubkeyDecodePemToDer()` - декодирование ключа из PEM в DER формат
 
 #### Реализация JavaScript
 * `keypairGenerate(filename : string, sigformat : SigFormat, format : DataFormat, algorithm : KeyAlgorithm, KeySize : number, password : string) : number` - генерация ключей в файл
@@ -55,10 +51,6 @@ enum KeySize{1024,2048,4096}
 * `pubkeySave(filename : string, sigformat : SigFormat, format : DataFormat) : number` - сохранение публичного ключа в файл
 * `pubkeySaveMemory(data : string, sigformat : SigFormat, format : DataFormat) : number` - сохранение публичного ключа в память
 * `pubkeySaveBIO(bio : BIO, sigformat : SigFormat, format : DataFormat) : number` - сохранение публичного ключа в BIO (OpenSSL)
-* `privkeyDecodeDerToPem() : string` - декодирование ключа из DER в PEM формат
-* `privkeyDecodePemToDer() : string` - декодирование ключа из PEM в DER формат
-* `pubkeyDecodeDerToPem() : string` - декодирование ключа из DER в PEM формат
-* `pubkeyDecodePemToDer() : string` - декодирование ключа из PEM в DER формат
 
 ### Генерация ключевой пары
 
@@ -122,44 +114,41 @@ bio - указатель на буфер BIO OpenSSL, sigformat - стандар
 
 `int privkeySave(std::string filename, SigFormat sigformat, DataFormat format)`
 `privkeySave(filename : string, sigformat : SigFormat, format : DataFormat) : number` 
+Функция осуществляет сохранения приватного ключа в файл.
+
+filename - полный путь к файлу, sigformat - стандарт хранения ключей (PKCS#5, PKCS#8 и т.д.), format - формат хранения ключей: PEM - формат BASE64, DER - текстовое представление. Результат: 0 в случае успешного чтения, в противном случае - отрицательное значение.
 
 
 `int privkeySaveMemory(std::string data, SigFormat sigformat, DataFormat format)`
 `privkeySaveMemory(data : string, sigformat : SigFormat, format : DataFormat) : number` 
+Функция осуществляет сохранения приватного ключа в память.
 
+data - двоичный буфер, sigformat - стандарт хранения ключей (PKCS#5, PKCS#8 и т.д.), format - формат хранения ключей: PEM - формат BASE64, DER - текстовое представление. Результат: 0 в случае успешного чтения, в противном случае - отрицательное значение.
 
 `int privkeySaveBIO(BIO* bio, SigFormat sigformat, DataFormat format)`
 `privkeySaveBIO(bio : BIO, sigformat : SigFormat, format : DataFormat) : number` 
+Функция осуществляет сохранения приватного ключа в BIO OpenSSL.
 
+bio - указатель на BIO OpenSSL, sigformat - стандарт хранения ключей (PKCS#5, PKCS#8 и т.д.), format - формат хранения ключей: PEM - формат BASE64, DER - текстовое представление. Результат: 0 в случае успешного чтения, в противном случае - отрицательное значение.
 
 `int pubkeySave(std::string filename, SigFormat sigformat, DataFormat format)`
 `pubkeySave(filename : string, sigformat : SigFormat, format : DataFormat) : number` 
+Функция осуществляет сохранения публичного ключа в файл.
 
+filename - полный путь к файлу, sigformat - стандарт хранения ключей (PKCS#5, PKCS#8 и т.д.), format - формат хранения ключей: PEM - формат BASE64, DER - текстовое представление. Результат: 0 в случае успешного чтения, в противном случае - отрицательное значение.
 
 `int pubkeySaveMemory(std::string data, SigFormat sigformat, DataFormat format)`
 `pubkeySaveMemory(data : string, sigformat : SigFormat, format : DataFormat) : number` 
+Функция осуществляет сохранения публичного ключа в память.
 
+data - двоичный буфер, sigformat - стандарт хранения ключей (PKCS#5, PKCS#8 и т.д.), format - формат хранения ключей: PEM - формат BASE64, DER - текстовое представление. Результат: 0 в случае успешного чтения, в противном случае - отрицательное значение.
 
 `int pubkeySaveBIO(BIO* bio, SigFormat sigformat, DataFormat format)`
 `pubkeySaveBIO(bio : BIO, sigformat : SigFormat, format : DataFormat) : number` 
+Функция осуществляет сохранения публичного ключа в BIO OpenSSL.
 
+bio - указатель на BIO OpenSSL, sigformat - стандарт хранения ключей (PKCS#5, PKCS#8 и т.д.), format - формат хранения ключей: PEM - формат BASE64, DER - текстовое представление. Результат: 0 в случае успешного чтения, в противном случае - отрицательное значение.
 
-### Конвертация ключей
-
-`std::string privkeyDecodeDerToPem()` 
-`privkeyDecodeDerToPem() : string` 
-
-
-`std::string privkeyDecodePemToDer()` 
-`privkeyDecodePemToDer() : string` 
-
-
-`std::string pubkeyDecodeDerToPem()` 
-`pubkeyDecodeDerToPem() : string` 
-
-
-`std::string pubkeyDecodePemToDer()` 
-`pubkeyDecodePemToDer() : string` 
 
 
 
