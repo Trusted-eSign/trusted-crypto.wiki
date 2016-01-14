@@ -12,6 +12,13 @@
 - Получение/установка любых значений CMS пакета.
 - Создание CMS Enveloped Data (шифрование) с поддержкой алгоритмов
 
+## Модуль PKI
+
+- [Algorithm](Algorithm)
+- [Oid](Oid)
+- Certificate
+- Crl
+
 ## Certificates & Key Store:        
 
 - Подключение хранилищ сертификатов (запросов) и ключей 
