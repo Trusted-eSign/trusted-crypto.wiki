@@ -6,30 +6,30 @@
 
 | Название | Тип | Описание |
 |---|---|---|
-| version | number |  |
-| serialNumber | string |  |
-| notBefore | Date |  |
-| notAfter | Date |  |
-| issuerName | string |  |
-| issuerFriendlyName | string |  |
-| subjectName | string |  |
-| subjectFriendlyName | string |  |
-| thumbprint | string |  |
-| keyUsage | number |  |
-| type | number |  |
+| version | number | возвращает версию сертификата |
+| serialNumber | string | возвращает серийный номер сертификата |
+| notBefore | Date | возвращает время с которого сертификат считается действительным |
+| notAfter | Date | возвращает время до которого сертификат считается действительным |
+| issuerName | string | возвращает полное имя издателя сертификата |
+| issuerFriendlyName | string | возвращает пользовательское имя издателя сертификата |
+| subjectName | string | возвращает полное имя владельца сертификата |
+| subjectFriendlyName | string | возвращает время с которого сертификат считается действительным |
+| thumbprint | string | возвращает отпечаток сертификата SHA-1 |
+| keyUsage | number | возвращает набор флагов, задающих назначение ключа сертификата |
+| type | number | возвращает тип сертификата |
 
 ### Методы:
 
 | Метод | Описание |
 |---|---|
-| [compare](#compare)([Certificate](Certificate)) | Сравнивает сертификаты |
-| [equals](#equals)([Certificate](Certificate)) | Сравнивает сертификаты |
-| [duplicate](#duplicate)() | Создает копию [Certificate](Certificate) |
-| [hash](#hash)(string) |  |
-| [load](#load)(string, DataFormat) |  |
-| [import](#import)(Buffer, DataFormat) |  |
-| [save](#save)(string, DataFormat) |  |
-| [export](#export)(DataFormat) |  |
+| [compare](#compare)([Certificate](Certificate)) | сравнение сертификатов |
+| [equals](#equals)([Certificate](Certificate)) | сравнение сертификатов |
+| [duplicate](#duplicate)() | создает копию [Certificate](Certificate) |
+| [hash](#hash)(string) | вычисление значения хэша сертификата |
+| [load](#load)(string, DataFormat) | чтение сертификата из файла |
+| [import](#import)(Buffer, DataFormat) | чтение сертификата из памяти |
+| [save](#save)(string, DataFormat) | сохранение сертификата в файл |
+| [export](#export)(DataFormat) | сохранение сертификата в память |
 
 ### Конструктор:
 
