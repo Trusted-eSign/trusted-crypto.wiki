@@ -59,3 +59,172 @@ constructor()
 
 возвращает набор флагов [KeyUsageFlags](KeyUsageFlags), задающих назначение ключа сертификата
 
+## type
+
+возвращает тип сертификата
+
+| Значение | Описание |
+|---|---|
+| 6 | RSA |
+| 4xx? | EC |
+| 811 | GOST 34.10-2001 128?|
+| 979 | GOST 34.10-2001 256?|
+| 980 | GOST 34.10-2001 512?|
+
+## compare
+
+сравнение сертификатов
+
+```
+compare(cert: Certificate): number
+```
+
+__Параметры:__
+
+| Название | Тип | Описание |
+|---|---|---|
+| cert | [Certificate](Certificate) | Сертификат для сравнения |
+
+__Результат:__
+
+Числовой результат сравнения.
+- если Алгоритм больше заданного Сертификата, то результат равен 1
+- если Алгоритм равен заданному Сертификата, то результат равен 0
+- если Алгоритм меньше заданного Сертификата, то результат равен -1
+
+## compare
+
+сравнение сертификатов
+
+```
+equals(cert: Certificate): boolean
+```
+
+__Параметры:__
+
+| Название | Тип | Описание |
+|---|---|---|
+| cert | [Certificate](Certificate) | Сертификат для сравнения |
+
+__Результат:__
+
+Логический результат сравнения
+
+## duplicate
+
+создает копию [Certificate](Certificate)
+
+```
+duolicate(): Certificate
+```
+
+__Результат:__
+
+Новый экземпляр Сертификата
+
+## hash
+
+вычисление значения хэша сертификата
+
+```
+hash(algorithm: string = "sha1"): String
+```
+
+__Параметры:__
+
+| Название | Тип | Описание |
+|---|---|---|
+| alg | string | Имя хэш алгоритма. Опционально. По умолчанию sha1 |
+
+__Результат:__
+
+Строка в HEX кодировке
+
+## load
+
+чтение сертификата из файла
+
+```
+load(filename: string, format: DataFormat = DataFormat.DER)
+```
+
+__Параметры:__
+
+| Название | Тип | Описание |
+|---|---|---|
+| filename | string | Путь к файлу |
+| format | [DataFormat](DataFormat) | Формат данных. Опционально. По умолчанию DER
+
+```
+static load(filename: string, format: DataFormat = DataFormat.DER): Certificate
+```
+
+__Параметры:__
+
+| Название | Тип | Описание |
+|---|---|---|
+| filename | string | Путь к файлу |
+| format | [DataFormat](DataFormat) | Формат данных. Опционально. По умолчанию DER
+
+__Результат:__
+
+Сертификат X509
+
+## import
+
+чтение сертификата из файла
+
+```
+import(buffer: Buffer, format: DataFormat = DataFormat.DER)
+```
+
+__Параметры:__
+
+| Название | Тип | Описание |
+|---|---|---|
+| buffer | Buffer | Буфер памяти |
+| format | [DataFormat](DataFormat) | Формат данных. Опционально. По умолчанию DER
+
+```
+static import(buffer: Buffer, format: DataFormat = DataFormat.DER): Certificate
+```
+
+__Параметры:__
+
+| Название | Тип | Описание |
+|---|---|---|
+| buffer | Buffer | Буфер памяти |
+| format | [DataFormat](DataFormat) | Формат данных. Опционально. По умолчанию DER
+
+__Результат:__
+
+Сертификат X509
+
+## save
+
+сохранение сертификата в файл
+
+```
+save(file: string, format: DataFormat = DataFormat.DER)
+```
+
+__Параметры:__
+
+| Название | Тип | Описание |
+|---|---|---|
+| filename | string | Путь к файлу |
+| format | [DataFormat](DataFormat) | Формат данных. Опционально. По умолчанию DER
+
+## export
+
+сохранение сертификата в память
+
+```
+export(format: DataFormat = DataFormat.DER)
+```
+
+__Параметры:__
+
+| Название | Тип | Описание |
+|---|---|---|
+| format | [DataFormat](DataFormat) | Формат данных. Опционально. По умолчанию DER
