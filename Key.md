@@ -4,8 +4,6 @@
 
 В составе класса объявлена структура KEYPAIR{KeyAlgorithm algorithm;EVP_PKEY pkey;}
 
-enum SigFormat{PKCS#5,PKCS#8,PKCS#8_Encrypted,PKCS#12}
-
 enum KeySize{1024,2048,4096}
 
 ### Свойства
@@ -22,18 +20,18 @@ enum KeySize{1024,2048,4096}
 * `int keypairGenerate(std::string filename, DataFormat format, KeyAlgorithm algorithm, int KeySize, std::string password)` - генерация ключей в файл
 * `int keypairGenerateMemory(std::string data, DataFormat format, KeyAlgorithm algorithm, int KeySize, std::string password)` - генерация ключей в память
 * `int keypairGenerateBIO(BIO* bio, DataFormat format, KeyAlgorithm algorithm, int KeySize, std::string password)` - генерация ключей в BIO (OpenSSL)
-* `int privkeyLoad(std::string filename, DataFormat format)` - чтение приватного ключа из файла
-* `int privkeyLoadMemory(std::string data, DataFormat format)` - чтение приватного ключа из памяти
-* `int privkeyLoadBIO(BIO* bio, DataFormat format)` - чтение приватного ключа из BIO (OpenSSL)
-* `int pubkeyLoad(std::string filename, DataFormat format)` - чтение публичного ключа из файла
-* `int pubkeyLoadMemory(std::string data, DataFormat format)` - чтение приватного ключа из памяти
-* `int pubkeyLoadBIO(BIO* bio, DataFormat format)` - чтение приватного ключа из BIO (OpenSSL)
-* `int privkeySave(std::string filename, DataFormat format)` - сохранение приватного ключа в файл
-* `int privkeySaveMemory(std::string data, DataFormat format)` - сохранение приватного ключа в файл
-* `int privkeySaveBIO(BIO* bio, DataFormat format)` - сохранение приватного ключа в файл
-* `int pubkeySave(std::string filename, DataFormat format)` - сохранение публичного ключа в файл
-* `int pubkeySaveMemory(std::string data, DataFormat format)` - сохранение публичного ключа в память
-* `int pubkeySaveBIO(BIO* bio, DataFormat format)` - сохранение публичного ключа в BIO (OpenSSL)
+* `int privkeyLoad(std::string filename, DataFormat format, std::string password)` - чтение приватного ключа из файла
+* `int privkeyLoadMemory(std::string data, DataFormat format, std::string password)` - чтение приватного ключа из памяти
+* `int privkeyLoadBIO(BIO* bio, DataFormat format, std::string password)` - чтение приватного ключа из BIO (OpenSSL)
+* `int pubkeyLoad(std::string filename, DataFormat format, std::string password)` - чтение публичного ключа из файла
+* `int pubkeyLoadMemory(std::string data, DataFormat format, std::string password)` - чтение приватного ключа из памяти
+* `int pubkeyLoadBIO(BIO* bio, DataFormat format, std::string password)` - чтение приватного ключа из BIO (OpenSSL)
+* `int privkeySave(std::string filename, DataFormat format, std::string password)` - сохранение приватного ключа в файл
+* `int privkeySaveMemory(std::string data, DataFormat format, std::string password)` - сохранение приватного ключа в файл
+* `int privkeySaveBIO(BIO* bio, DataFormat format, std::string password)` - сохранение приватного ключа в файл
+* `int pubkeySave(std::string filename, DataFormat format, std::string password)` - сохранение публичного ключа в файл
+* `int pubkeySaveMemory(std::string data, DataFormat format, std::string password)` - сохранение публичного ключа в память
+* `int pubkeySaveBIO(BIO* bio, DataFormat format, std::string password)` - сохранение публичного ключа в BIO (OpenSSL)
 
 #### Реализация JavaScript
 * `keypairGenerate(filename : string, format : DataFormat, algorithm : KeyAlgorithm, KeySize : number, password : string) : number` - генерация ключей в файл
