@@ -1,6 +1,6 @@
 ## Модуль CMS:
 
-- [Algorithm](Algorithm)
+- [CMS](CMS)
 
 ## Модуль PKI
 
@@ -9,3 +9,4 @@
 - [Класс Certificate](Certificate)
 - [Класс CRL](CRL)
 - [Класс RevokedCertificate](RevokedCertificate)
+- [Класс CSR](CSR)
