@@ -1,5 +1,10 @@
 # Планируемый функционал модуля trustred-crypto
 
+## Реализация С++
+
+## Реализация JavaScript
+
+
 ## CMS Signed Data:
 
 - Разбор содержимого CMS Signed Data;
