@@ -6,8 +6,8 @@
 
 | Название | Тип | Описание |
 |---|---|---|
-| [getEncoded](#getEncoded) | string | возвращает ASN.1 объект CRL в DER кодировке |
-| [getThisUpdate](#getThisUpdate) | string | возвращает дату выпуска текущего CRL |
+| [getEncoded](#getencoded) | string | возвращает ASN.1 объект CRL в DER кодировке |
+| [getThisUpdate](#getthisupdate) | string | возвращает дату выпуска текущего CRL |
 | [getNextUpdate](#getNextUpdate) | string | возвращает дату выпуска следующей версии CRL |
 | [getVersion](#getVersion) | number | возвращает версию CRL |
 | [hashCode](#hashCode) | number | возвращает хэш-код текущей раскодированной версии CRL |
