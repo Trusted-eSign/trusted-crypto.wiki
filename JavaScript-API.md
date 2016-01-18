@@ -1,6 +1,6 @@
 ## Модуль CMS:
 
-- [CMS](CMS)
+- [Класс CMS](CMS)
 
 ## Модуль PKI
 
@@ -10,7 +10,9 @@
 - [Класс Key](Key)
 - [Класс CRL](CRL)
 - [Класс RevokedCertificate](RevokedCertificate)
-- [Класс CSR](CSR)
+- [Класс CSR](CSR) | [Класс CertificationRequest ](CertificationRequest) | [Класс CertificationRequestInfo ](CCertificationRequestInfo)
+- [Класс TSP](TSP)
+- [Класс CADES](CADES)
 
 ## Модуль CertStore
 - [Класс CertStore](CertStore)
