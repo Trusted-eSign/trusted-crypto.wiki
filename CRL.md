@@ -32,3 +32,17 @@
 ```
 constructor()
 ```
+
+## getEncoded
+возвращает ASN.1 объект CRL в DER кодировке
+
+## getThisUpdate
+Возвращает дату thisUpdate из CRL. В ASN.1 она определена как:
+ thisUpdate   ChoiceOfTime
+ ChoiceOfTime ::= CHOICE {
+     utcTime        UTCTime,
+     generalTime    GeneralizedTime }
+ 
+
+
+
