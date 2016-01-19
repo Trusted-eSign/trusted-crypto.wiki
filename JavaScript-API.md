@@ -8,6 +8,7 @@
 - [Класс Oid](Oid)
 - [Класс Certificate](Certificate)
 - [Класс Attribute](Attribute)
+- [Класс AttributeValueCollection](AttributeValueCollection)
 - [Класс Key](Key)
 - [Класс CRL](CRL)
 - [Класс RevokedCertificate](RevokedCertificate)
