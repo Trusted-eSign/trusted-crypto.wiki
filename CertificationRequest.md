@@ -10,7 +10,7 @@ CertificationRequest ::= SEQUENCE {
 
 | Свойство | Описание |
 |---|---|
-| [getPEMString](#getPEMString) | Получение запроса  на сертификат |
+| [getPEMString](#getpemstring) | Получение запроса  на сертификат |
 
 ### Методы:
 
@@ -22,7 +22,43 @@ CertificationRequest ::= SEQUENCE {
 ```
 CertificationRequest(csrinfo : CertificationRequestInfo)
 ```
+## getPEMString
+```
+getPEMString() : string
+```
+Функция возвращает подписанный запрос в BASE64 кодировке. Например,
+ -----BEGIN CERTIFICATE REQUEST-----
+ MII ...snip...
+ -----END CERTIFICATE REQUEST-----
 
+## sign
+```
+sign(algorithm : SignAlgorithm, keypair : Key)
+sign(algorithm : SignAlgorithm, pkcs8PrivateKeyPEMString: string, password : string)
+```
+Функция выполняет подпись запроса на сертификат.
+
+__Параметры:__
+
+| Название | Тип | Описание |
+|---|---|---|
+| algorithm | SignAlgorithm| алгоритм создания подписи |
+| keypair | Key| класс Key |
+| pkcs8ЗPrivateKeyPEMString | string | битовый массив c закрытым ключом в формате PKCS#8 |
+
+### Примеры использования
+```
+var csri = new trusted.Pki.CertificationRequestInfo();
+csri.setSubject({'str': '/C=US/O=Test/CN=example.com'});
+csri.setSubjectPublicKey(pubKeyObj);//pubKeyObj - класс Key, содержащий информацию о публичном ключе
+var csr = new trusted.Pki.CertificationRequest(csri);
+csr.sign("SHA256withRSA", prvKeyObj); //prvKeyObj - класс Key, содержащий информацию о закрытом ключе
+var pem =  csr.getPEMString();
+// pem will be following:
+// -----BEGIN CERTIFICATE REQUEST-----
+// MII ...snip...
+// -----END CERTIFICATE REQUEST-----
+```
 
 
 
