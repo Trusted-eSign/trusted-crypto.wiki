@@ -11,8 +11,8 @@
 
 | Метод | Описание |
 |---|---|
-| [setSubject](#setSubject) | Добавление DN |
-| [setSubjectPublicKey](#setSubjectPublicKey) | Добавление публичного ключа |
+| [setSubject](#setsubject) | Добавление DN |
+| [setSubjectPublicKey](#setsubjectpublickey) | Добавление публичного ключа |
 
 ### Конструктор:
 ```
