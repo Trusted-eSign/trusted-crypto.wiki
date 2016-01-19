@@ -6,13 +6,17 @@ CertificationRequest ::= SEQUENCE {
    signatureAlgorithm       AlgorithmIdentifier{{ SignatureAlgorithms }},
    signature                BIT STRING }
 
+### Свойства:
+
+| Свойство | Описание |
+|---|---|
+| [getPEMString](#getPEMString) | Получение запроса  на сертификат |
 
 ### Методы:
 
 | Метод | Описание |
 |---|---|
-| [setSubject](#setsubject) | Добавление DN |
-| [setSubjectPublicKey](#setsubjectpublickey) | Добавление публичного ключа |
+| [sign](#sign) | Подпись запроса |
 
 ### Конструктор:
 ```
