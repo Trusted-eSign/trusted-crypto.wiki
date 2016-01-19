@@ -7,6 +7,7 @@
 - [Класс Algorithm](Algorithm)
 - [Класс Oid](Oid)
 - [Класс Certificate](Certificate)
+- [Класс Attribute](Attribute)
 - [Класс Key](Key)
 - [Класс CRL](CRL)
 - [Класс RevokedCertificate](RevokedCertificate)
