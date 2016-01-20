@@ -44,7 +44,8 @@ __Параметры:__
 |---|---|---|
 | algorithm | SignAlgorithm| алгоритм создания подписи |
 | keypair | Key| класс Key |
-| pkcs8ЗPrivateKeyPEMString | string | битовый массив c закрытым ключом в формате PKCS#8 |
+| pkcs8PrivateKeyPEMString | string | битовый массив c закрытым ключом в формате PKCS#8 |
+| password | string | пароль для декодирования закрытого ключа |
 
 ### Примеры использования
 ```
