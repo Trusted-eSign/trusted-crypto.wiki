@@ -13,7 +13,7 @@
 - [Класс Key](Key)
 - [Класс CRL](CRL)
 - [Класс RevokedCertificate](RevokedCertificate)
-- [Класс CSR](CSR) | [Класс CertificationRequest ](CertificationRequest) | [Класс CertificationRequestInfo ](CCertificationRequestInfo)
+- [Класс CSR](CSR) | [Класс CertificationRequest ](CertificationRequest) | [Класс CertificationRequestInfo ](CertificationRequestInfo)
 - [Класс TSP](TSP)
 - [Класс CADES](CADES)
 
