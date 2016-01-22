@@ -7,6 +7,7 @@
 - [Класс Algorithm](Algorithm)
 - [Класс Oid](Oid)
 - [Класс Certificate](Certificate)
+- [Класс X500Name](X500Name)
 - [Класс Attribute](Attribute)
 - [Класс AttributeValueCollection](AttributeValueCollection)
 - [Класс Key](Key)
