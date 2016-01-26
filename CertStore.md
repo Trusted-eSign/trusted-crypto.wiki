@@ -8,6 +8,7 @@
 |---|---|
 | [addCertStore](#addcertstore) | Добавление хранилища в стек |
 | [removeСertStore](#removecertstore) | Удаление выбранного хранилища из стека |
+| [reloadСertStoreByCaсhe](#reloadcertstorebycaсhe) | Создание стека хранилищ на основе кэша (JSON) |
 
 ### Конструктор:
 ```
@@ -50,6 +51,17 @@ __Параметры:__
 |---|---|---|
 | pvdType | string | тип провайдера хранилища |
 
+## reloadСertStoreByCaсhe
+```
+reloadСertStoreByCaсhe(cacheURI : string)
+```
+Функция воссоздает стек хранилищ на основе записей в кэше (JSON).
+
+__Параметры:__
+
+| Название | Тип | Описание |
+|---|---|---|
+| pvdType | string | тип провайдера хранилища |
 
 
 
