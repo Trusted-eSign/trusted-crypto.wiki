@@ -8,6 +8,7 @@
 |---|---|
 | [addCertStore](#addcertstore) | Добавление хранилища в стек |
 | [removeСertStore](#removecertstore) | Удаление выбранного хранилища из стека |
+| [createCache](#createcache) | Создание кэша стека хранилищ (JSON) |
 | [reloadСertStoreByCaсhe](#reloadcertstorebycaсhe) | Создание стека хранилищ на основе кэша (JSON) |
 
 ### Конструктор:
@@ -53,14 +54,28 @@ __Параметры:__
 
 ## reloadСertStoreByCaсhe
 ```
-reloadСertStoreByCaсhe(cacheURI : string)
+createCache(cacheURI : string)
 ```
-Функция воссоздает стек хранилищ на основе записей в кэше (JSON).
+Функция создает пустую структуру кэша (JSON) по указанному пути.
 
 __Параметры:__
 
 | Название | Тип | Описание |
 |---|---|---|
+| cacheURI | string | путь к файлу кэша |
+
+## reloadСertStoreByCaсhe
+```
+reloadСertStoreByCaсhe(cacheURI : string)
+reloadСertStoreByCaсhe(cacheURI : string, pvdType : string,)
+```
+Функция воссоздает стек хранилищ на основе записей в кэше (JSON). Если указан pvdType, то происходит перечитывание кэша только в рамках хранилища указанного типа.
+
+__Параметры:__
+
+| Название | Тип | Описание |
+|---|---|---|
+| cacheURI | string | путь к файлу кэша |
 | pvdType | string | тип провайдера хранилища |
 
 
