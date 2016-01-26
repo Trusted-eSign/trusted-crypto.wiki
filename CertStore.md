@@ -15,9 +15,9 @@
 |---|---|
 | [addCertStore](#addcertstore) | Добавление хранилища в стек |
 | [removeСertStore](#removecertstore) | Удаление выбранного хранилища из стека |
+| [reloadСertStoreByCaсhe](#reloadcertstorebycaсhe) | Создание стека хранилищ на основе кэша (JSON) |
 | [createCache](#createcache) | Создание кэша стека хранилищ (JSON) |
 | [addCacheSection](#addcachesection) | Добавление в кэш стека хранилищ (JSON) раздела для хранения описания по провайдеру указанного типа |
-| [reloadСertStoreByCaсhe](#reloadcertstorebycaсhe) | Создание стека хранилищ на основе кэша (JSON) |
 | [filligCaсhe](#filligcaсhe) | Заполнение структуры кэша на основе перечитывания объектов |
 
 ### Конструктор:
@@ -61,6 +61,20 @@ __Параметры:__
 |---|---|---|
 | pvdType | string | тип провайдера хранилища |
 
+## reloadСertStoreByCaсhe
+```
+reloadСertStoreByCaсhe(cacheURI : string)
+reloadСertStoreByCaсhe(cacheURI : string, pvdType : string)
+```
+Функция воссоздает стек хранилищ на основе записей в кэше (JSON). Если указан pvdType, то происходит перечитывание кэша только в рамках хранилища указанного типа.
+
+__Параметры:__
+
+| Название | Тип | Описание |
+|---|---|---|
+| cacheURI | string | путь к файлу кэша |
+| pvdType | string | тип провайдера хранилища |
+
 ## createCache
 ```
 createCache(cacheURI : string)
@@ -73,19 +87,31 @@ __Параметры:__
 |---|---|---|
 | cacheURI | string | путь к файлу кэша |
 
-## reloadСertStoreByCaсhe
+## addCacheSection
 ```
-reloadСertStoreByCaсhe(cacheURI : string)
-reloadСertStoreByCaсhe(cacheURI : string, pvdType : string,)
+addCacheSection(pvdType : string)
 ```
-Функция воссоздает стек хранилищ на основе записей в кэше (JSON). Если указан pvdType, то происходит перечитывание кэша только в рамках хранилища указанного типа.
+Функция добавляет в кэш стека хранилищ (JSON) раздела для хранения описания по провайдеру указанного типа.
 
 __Параметры:__
 
 | Название | Тип | Описание |
 |---|---|---|
-| cacheURI | string | путь к файлу кэша |
 | pvdType | string | тип провайдера хранилища |
+
+## filligCaсhe
+```
+filligCaсhe(pvdType : string)
+filligCaсhe(pvdType : string,  pvdURI : string)
+```
+Функция заполняет кэш стека хранилищ (JSON) на основе перечитывания и формирования описания объектов хранилищ.
+
+__Параметры:__
+
+| Название | Тип | Описание |
+|---|---|---|
+| pvdType | string | тип провайдера хранилища |
+| pvdURI | string | путь к месторасположению хранилища (опционально) |
 
 ## getCertStore
 ```
