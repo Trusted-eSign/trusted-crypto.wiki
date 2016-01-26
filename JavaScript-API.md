@@ -18,5 +18,4 @@
 - [Класс CADES](CADES)
 
 ## Модуль CertStore
-- [Класс CertStore](CertStore)
-- [Класс ProviderSystem](ProviderSystem)
+- [Класс CertStore](CertStore) | [Класс ProviderSystem](ProviderSystem)
