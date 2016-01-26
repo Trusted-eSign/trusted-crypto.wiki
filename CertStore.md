@@ -6,8 +6,8 @@
 
 | Метод | Описание |
 |---|---|
-| [сertStoreCleanUp](#сertstorecleanup) | Очистка выбранного хранилища (очистка кэша) |
-| [сertStoreFree](#сertstorefree) | Удаление выбранного хранилища из стека |
+| [addCertStore](#addcertstore) | Добавление хранилища в стек |
+| [removeСertStore](#removecertstore) | Удаление выбранного хранилища из стека |
 
 ### Конструктор:
 ```
@@ -21,11 +21,34 @@ __Параметры:__
 
 | Название | Тип | Описание |
 |---|---|---|
-| pvdType | string | тип провайдера("pvdSystem" - системное (файловое) хранилище, "pvdMSCrypto" - хранилище Windows, "pvdCryptoPro" - хранилище КриптоПро, "pvdTCL" - хранилище TCL) |
+| pvdType | string | тип провайдера хранилища ("pvdSystem" - системное (файловое) хранилище, "pvdMSCrypto" - хранилище Windows, "pvdCryptoPro" - хранилище КриптоПро, "pvdTCL" - хранилище TCL) |
 | pvdURI | string | путь к месторасположению хранилища (опционально) |
 
+## addCertStore
+```
+addCertStore(pvdType : string)
+addCertStore(pvdType : string, pvdURI : string)
+```
+Функция добавляет хранилище нового типа в стек.
 
+__Параметры:__
 
+| Название | Тип | Описание |
+|---|---|---|
+| pvdType | string | тип провайдера хранилища |
+| pvdURI | string | путь к месторасположению хранилища (опционально) |
+
+## removeСertStore
+```
+removeСertStore(pvdType : string)
+```
+Функция удаляет хранилище указанного типа из стека.
+
+__Параметры:__
+
+| Название | Тип | Описание |
+|---|---|---|
+| pvdType | string | тип провайдера хранилища |
 
 
 
