@@ -7,6 +7,7 @@
 | Название | Тип | Описание |
 |---|---|---|
 | [getCertStore](#getCertStore) | string | возвращает массив хранилищ в стеке |
+| [getPrvTypePresent](#getPrvTypePresent) | boolean | сообщает о наличии провайдера хранилища |
 
 ### Методы:
 
@@ -15,7 +16,9 @@
 | [addCertStore](#addcertstore) | Добавление хранилища в стек |
 | [removeСertStore](#removecertstore) | Удаление выбранного хранилища из стека |
 | [createCache](#createcache) | Создание кэша стека хранилищ (JSON) |
+| [addCacheSection](#addcachesection) | Добавление в кэш стека хранилищ (JSON) раздела для хранения описания по провайдеру указанного типа |
 | [reloadСertStoreByCaсhe](#reloadcertstorebycaсhe) | Создание стека хранилищ на основе кэша (JSON) |
+| [filligCaсhe](#filligcaсhe) | Заполнение структуры кэша на основе перечитывания объектов |
 
 ### Конструктор:
 ```
@@ -86,10 +89,21 @@ __Параметры:__
 
 ## getCertStore
 ```
-getCertStore()
+getCertStore() : string
 ```
-Функция возвращает строковый массив хранили.
+Функция возвращает строковый массив хранилищ.
 
+## getPrvTypePresent
+```
+getPrvTypePresent(pvdType :  string) : boolean
+```
+__Параметры:__
+
+| Название | Тип | Описание |
+|---|---|---|
+| pvdType | string | тип провайдера хранилища |
+
+Функция возвращает true если в стеке содержится хранилище указанного типа, и false в противном случае.
 
 
 
