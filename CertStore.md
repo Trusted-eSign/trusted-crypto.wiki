@@ -52,7 +52,7 @@ __Параметры:__
 |---|---|---|
 | pvdType | string | тип провайдера хранилища |
 
-## reloadСertStoreByCaсhe
+## createCache
 ```
 createCache(cacheURI : string)
 ```
