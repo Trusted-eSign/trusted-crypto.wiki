@@ -101,6 +101,7 @@ __Параметры:__
 
 ## filligCaсhe
 ```
+filligCaсhe()
 filligCaсhe(pvdType : string)
 filligCaсhe(pvdType : string,  pvdURI : string)
 ```
@@ -131,5 +132,12 @@ __Параметры:__
 
 Функция возвращает true если в стеке содержится хранилище указанного типа, и false в противном случае.
 
-
+### Примеры использования
+```
+//use case #1
+var store_stack = new trusted.certstore.CertStore();
+store_stack.addCertStore('pvdSystem', 'c:\\certstore\\');
+store_stack.createCache('c:\\certstore\\cashe\\');
+store_stack.fillingCache();
+```
 
