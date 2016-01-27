@@ -6,7 +6,7 @@
 
 | Название | Тип | Описание |
 |---|---|---|
-| [getCertStore](#getCertStore) | string | возвращает массив хранилищ в стеке |
+| [getCertStore](#getcertstore) | string | возвращает массив хранилищ в стеке |
 | [getPrvTypePresent](#getPrvTypePresent) | boolean | сообщает о наличии провайдера хранилища |
 
 ### Методы:
