@@ -11,7 +11,7 @@ class SignedData extends object.BaseObject
 | Название | Тип | Описание |
 |---|---|---|
 | content | [ISignedDataContent](ISignedDataContent) | Возвращает или задает содержимое подписи |
-| policies | Array<string> | Возвращает или задает политики подписи |
+| policies | Array\<string\> | Возвращает или задает политики подписи |
 
 
 ### Методы
