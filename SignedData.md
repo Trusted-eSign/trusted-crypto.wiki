@@ -1,4 +1,4 @@
-Класс SignedData
+# Класс SignedData
 
 Представление `CMS SignedData`
 
