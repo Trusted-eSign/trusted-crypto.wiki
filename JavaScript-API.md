@@ -13,6 +13,7 @@
 - [CertificateCollection](CertificateCollection)
 - [X500Name](X500Name)
 - [Attribute](Attribute)
+- [AttributeCollection](AttributeCollection)
 - [AttributeValueCollection](AttributeValueCollection)
 - [Key](Key)
 - [CRL](CRL)
