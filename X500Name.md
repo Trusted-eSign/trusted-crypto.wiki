@@ -43,7 +43,11 @@ __Параметры:__
 ### Примеры использования
 ```
 var name1 = new trusted.pki.X500Name();
-name1.setDNObject({C: "US", O: "aaa", CN="http://example.com/"1});
+name1.setDNObject({
+    C: "US", 
+    O: "aaa", 
+    CN: "http://example.com/"
+});
 
 var name2 = new trusted.pki.X500Name();
 name2.setDNString("/C=US/O=aaa/OU=bbb/CN=foo@example.com");
