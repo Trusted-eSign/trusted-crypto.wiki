@@ -30,7 +30,7 @@ signedAttributes(): SignerAttributeCollection
 
 __Результат:__
 
-Коллекция атрибутов SignerAttributeCollection
+Коллекция атрибутов [SignerAttributeCollection](SignerAttributeCollection)
 
 ## unsignedAttributes
 
@@ -42,4 +42,4 @@ unsignedAttributes(): SignerAttributeCollection
 
 __Результат:__
 
-Коллекция атрибутов SignerAttributeCollection
+Коллекция атрибутов [SignerAttributeCollection](SignerAttributeCollection)
