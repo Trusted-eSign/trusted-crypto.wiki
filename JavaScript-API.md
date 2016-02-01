@@ -7,14 +7,15 @@
 
 ## Модуль PKI
 
-- [Класс Algorithm](Algorithm)
-- [Класс Oid](Oid)
-- [Класс Certificate](Certificate)
-- [Класс X500Name](X500Name)
-- [Класс Attribute](Attribute)
-- [Класс AttributeValueCollection](AttributeValueCollection)
-- [Класс Key](Key)
-- [Класс CRL](CRL)
+- [Algorithm](Algorithm)
+- [Oid](Oid)
+- [Certificate](Certificate)
+- [CertificateCollection](CertificateCollection)
+- [X500Name](X500Name)
+- [Attribute](Attribute)
+- [AttributeValueCollection](AttributeValueCollection)
+- [Key](Key)
+- [CRL](CRL)
 - [Класс RevokedCertificate](RevokedCertificate)
 - [Класс CSR](CSR) | [Класс CertificationRequest ](CertificationRequest) | [Класс CertificationRequestInfo ](CertificationRequestInfo)
 - [Класс TSP](TSP)
