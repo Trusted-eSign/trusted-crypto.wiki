@@ -1,9 +1,7 @@
 ## Модуль CMS:
 
-- [SignedData](SignedData)
-- [Signer](Signer)
-- [SignerCollection](SignerCollection)
-- [SignerAttributeCollection](SignerAttributeCollection)
+- [SignedData](SignedData)|[Signer](Signer)|[SignerCollection](SignerCollection)|[SignerAttributeCollection](SignerAttributeCollection)
+- [Cipher](Cipher)
 
 ## Модуль PKI
 
