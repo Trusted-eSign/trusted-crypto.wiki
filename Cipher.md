@@ -10,7 +10,7 @@
 | [getInitializationVectorLength](#getInitializationVectorLength) | number | возвращает размер вектора инициализации |
 | [getState](#getState) | string | возвращает состояние инициализации |
 | [getAlgorithm](#getAlgorithm) | string | возвращает алгоритм шифрования |
-
+| [getMode](#getMode) | string | возвращает режим шифрования |
 
 
 ### Методы:
@@ -20,6 +20,8 @@
 | [encrypt](#encrypt) | шифрование |
 | [decrypt](#decrypt) | расшифрование |
 | [setInitializationVector](#setInitializationVector) | устанавливает вектор инициализации |
+| [setAlgorithm](#setAlgorithm) | устанавливает алгоритм шифрования |
+| [setMode](#setMode) | устанавливает режим шифрования |
 
 ### Конструктор:
 
@@ -56,4 +58,18 @@ getState() : number
 getAlgorithm() : string
 ```
 функция возвращает алгоритм шифрования. По умолчанию задан алгоритм "DES".
+
+## getMode
+```
+getMode() : string
+```
+функция возвращает режим шифрования. 
+
+## setMode
+```
+setMode(chipherMode : string) 
+```
+функция возвращает режим шифрования. По умолчанию "CBC".
+
+
 
