@@ -1,6 +1,31 @@
 # Класс Cipher
 
 Класс для выполнения операций шифрования/расшифрования.
+Алгоритмы шифрования разделены на категории:
+- Симметричное шифрование.
+  | Алгоритм | Наименование режима | Параметры |
+  |---|---|---|
+  | DES | des-ecb | inBuffer, outBuffer, lengthBlock, desKey |
+  | DES | des-ede |  |
+  | DES | des-ede3 |  |
+  | DES | des-ede-ecb |  |
+  | DES | des-ede3-ecb |  |
+  | DES | des-cfb1 |  |
+  | DES | des-cfb8 |  |
+  | DES | des-cfb64 |  |
+  | DES | des-ede-cfb64 |  |
+  | DES | des-ede3-cfb1 |  |
+  | DES | des-ede3-cfb8 |  |
+  | DES | des-ede3-cfb64 |  |
+  | DES | des-ofb |  |
+  | DES | des-ede3-ofb |  |
+  | DES | des-cbc |  |
+  | DES | des-ede-cbc |  |
+  | DES | des-ede3-cbc | inBuffer, outBuffer, lengthBlock, desKey1 , desKey2, iv |
+  | DES | desx-cbc |  |
+
+- Ассиметричное шифрование.
+
 
 ### Свойства:
 
@@ -17,16 +42,19 @@
 
 | Метод | Описание |
 |---|---|
-| [encrypt](#encrypt) | шифрование |
-| [decrypt](#decrypt) | расшифрование |
+| [encryptInit](#encryptInit) | обнуление структуры контекста и новая инициализация |
+| [encryptUpdate](#encryptUpdate) | шифрование |
+| [encryptFinal](#encryptFinal) | завершение процесса шифрования |
 | [setInitializationVector](#setInitializationVector) | устанавливает вектор инициализации |
 | [setAlgorithm](#setAlgorithm) | устанавливает алгоритм шифрования |
 | [setMode](#setMode) | устанавливает режим шифрования |
+| [initCipher](#initCipher) | устанавливает режим шифрования |
 
 ### Конструктор:
 
 ```
 cipher()
+cipher(CipherSuite : string)
 ```
 
 ## setInitializationVector
@@ -57,7 +85,7 @@ getState() : number
 ```
 getAlgorithm() : string
 ```
-функция возвращает алгоритм шифрования. По умолчанию задан алгоритм "DES".
+функция возвращает алгоритм шифрования. Например, "DES".
 
 ## getMode
 ```
@@ -69,7 +97,7 @@ getMode() : string
 ```
 setMode(chipherMode : string) 
 ```
-функция возвращает режим шифрования. По умолчанию "CBC".
+функция возвращает режим шифрования. Например, "CBC".
 
 
 
