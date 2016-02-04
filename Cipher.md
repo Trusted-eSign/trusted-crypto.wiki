@@ -3,6 +3,7 @@
 Класс для выполнения операций шифрования/расшифрования.
 Алгоритмы шифрования разделены на категории:
 - Симметричное шифрование.
+
   | Алгоритм | Наименование режима | Параметры |
   |---|---|---|
   | DES | des-ecb | inBuffer, outBuffer, lengthBlock, desKey |
@@ -42,9 +43,8 @@
 
 | Метод | Описание |
 |---|---|
-| [encryptInit](#encryptInit) | обнуление структуры контекста и новая инициализация |
-| [encryptUpdate](#encryptUpdate) | шифрование |
-| [encryptFinal](#encryptFinal) | завершение процесса шифрования |
+| [encrypt](#encrypt) | шифрование |
+| [decrypt](#decrypt) | дешифрование |
 | [setInitializationVector](#setInitializationVector) | устанавливает вектор инициализации |
 | [setAlgorithm](#setAlgorithm) | устанавливает алгоритм шифрования |
 | [setMode](#setMode) | устанавливает режим шифрования |
