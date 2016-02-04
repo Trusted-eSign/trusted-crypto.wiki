@@ -3,7 +3,7 @@
 Представление `CMS SignedData`
 
 ```
-class SignedData extends object.BaseObject 
+class SignedData extends BaseObject 
 ```
 
 ### Свойства:
