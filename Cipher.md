@@ -7,23 +7,30 @@
   | Алгоритм | Наименование режима | Параметры |
   |---|---|---|
   | DES | des-ecb | inBuffer, outBuffer, lengthBlock, desKey |
-  | DES | des-ede |  |
-  | DES | des-ede3 |  |
-  | DES | des-ede-ecb |  |
-  | DES | des-ede3-ecb |  |
-  | DES | des-cfb1 |  |
-  | DES | des-cfb8 |  |
-  | DES | des-cfb64 |  |
-  | DES | des-ede-cfb64 |  |
-  | DES | des-ede3-cfb1 |  |
-  | DES | des-ede3-cfb8 |  |
-  | DES | des-ede3-cfb64 |  |
-  | DES | des-ofb |  |
-  | DES | des-ede3-ofb |  |
-  | DES | des-cbc |  |
-  | DES | des-ede-cbc |  |
-  | DES | des-ede3-cbc | inBuffer, outBuffer, lengthBlock, desKey1 , desKey2, iv |
-  | DES | desx-cbc |  |
+  | DES | des-ede | inBuffer, outBuffer, lengthBlock, desKey, ivec |
+  | DES | des-ede3 | inBuffer, outBuffer, lengthBlock, desKey1, desKey2, desKey3, ivec |
+  | DES | des-ede-ecb | inBuffer, outBuffer, lengthBlock, desKey, ivec |
+  | DES | des-ede3-ecb | inBuffer, outBuffer, lengthBlock, desKey1, desKey2, desKey3, ivec |
+  | DES | des-cfb1 | inBuffer, outBuffer, lengthBlock, desKey, ivec, num |
+  | DES | des-cfb8 | inBuffer, outBuffer, lengthBlock, desKey, ivec, num |
+  | DES | des-cfb64 | inBuffer, outBuffer, lengthBlock, desKey, ivec, num |
+  | DES | des-ede-cfb64 | inBuffer, outBuffer, lengthBlock, desKey1 , desKey2, desKey2, ivec, num |
+  | DES | des-ede3-cfb1 | inBuffer, outBuffer, lengthBlock, desKey1 , desKey2, desKey2, ivec, num |
+  | DES | des-ede3-cfb8 | inBuffer, outBuffer, lengthBlock, desKey1 , desKey2, desKey2, ivec, num |
+  | DES | des-ede3-cfb64 | inBuffer, outBuffer, lengthBlock, desKey1 , desKey2, desKey2, ivec, num |
+  | DES | des-ofb | inBuffer, outBuffer, lengthBlock, ivec, num |
+  | DES | des-ede3-ofb | inBuffer, outBuffer, lengthBlock, desKey1, desKey2, desKey3, ivec, num |
+  | DES | des-cbc | inBuffer, outBuffer, lengthBlock, desKey1, ivec |
+  | DES | des-ede-cbc | inBuffer, outBuffer, lengthBlock, desKey1, ivec |
+  | DES | des-ede3-cbc | inBuffer, outBuffer, lengthBlock, desKey1, desKey2, desKey3, ivec |
+
+  Параметры:
+      inBuffer : Buffer - входной буфер шифруемых данных,
+      outBuffer : Buffer - выходной буфер с зашифрованными данными,
+      lengthBlock : number - размер данных для шифрования,
+      desKey (desKey1, desKey2, desKey3) : DES_key_schedule - ключи шифрования,
+      ivec : DES_cblock - вектор инициализации,
+      num : number - число используемых байт последнего блока для шифрования.
 
 - Ассиметричное шифрование.
 
@@ -32,7 +39,7 @@
 
 | Название | Тип | Описание |
 |---|---|---|
-| [getInitializationVector](#getInitializationVector) | string | возвращает вектор инициализации |
+| [getInitializationVector](#getInitializationVector) | DES_cblock | возвращает вектор инициализации |
 | [getInitializationVectorLength](#getInitializationVectorLength) | number | возвращает размер вектора инициализации |
 | [getState](#getState) | string | возвращает состояние инициализации |
 | [getAlgorithm](#getAlgorithm) | string | возвращает алгоритм шифрования |
@@ -59,13 +66,13 @@ cipher(CipherSuite : string)
 
 ## setInitializationVector
 ```
-setInitializationVector(iv : string) 
+setInitializationVector(iv : DES_cblock) 
 ```
 функция устанавливает вектор инициализации.
 
 ## getInitializationVector
 ```
-getInitializationVector() : string
+getInitializationVector() : DES_cblock
 ```
 функция возвращает вектор инициализации.
 
@@ -73,7 +80,7 @@ getInitializationVector() : string
 ```
 getInitializationVectorLength() : number
 ```
-функция возвращает размер вектора инициализации, устанавливаемый функцией  setInitializationVector или 0 если используется режим "ECB".
+функция возвращает размер вектора инициализации, устанавливаемый функцией  setInitializationVector.
 
 ## getState
 ```
