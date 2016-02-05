@@ -9,14 +9,15 @@
 
 | Название | Тип | Описание |
 |---|---|---|
-| [getInitializationVector](#getInitializationVector) | DES_cblock | возвращает вектор инициализации |
+| [getDesKey](#getDesKey) | DES_key_schedule | возвращает ключ шифрования |
+| [getNumberKeys](#getNumberKeys) | number | возвращает кол-во ключей в хранилище |
 
 ### Методы:
 
 | Метод | Описание |
 |---|---|
-| [generateDesKey](#generateDesKey) | генерация ключа шифрования |
-| [checkDesKey](#checkDesKey) | проверка сложности ключа |
+| [generateDesKey](#generateDesKey) | генерация ключа шифрования для алгоритма DES |
+| [clearCipherKeyManager](#clearCipherKeyManager) | очистка хранилища ключей |
 
 ### Конструктор:
 
@@ -39,10 +40,10 @@ km.generateDesKey(1)
 km.generateDesKey(2)
 km.generateDesKey(3)
 ```
-## getKeyFromKeyManager(numKey: number)
+## getDesKey(numKey: number)
 ```
-getKeyFromKeyManager() : DES_key_schedule
-getKeyFromKeyManager(numKey : number) : DES_key_schedule
+getDesKey() : DES_key_schedule
+getDesKey(numKey : number) : DES_key_schedule
 ```
 функция возвращает ключ в виде структуры DES_key_schedule из хранилища ключей. При отсутствии параметра возвращается первый найденный ключ и -1 в случае пустого массива. При указании номера ключа возвращается ключ или -1, если он не был сгенерирован.
 
