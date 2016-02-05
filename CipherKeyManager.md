@@ -9,15 +9,15 @@
 
 | Название | Тип | Описание |
 |---|---|---|
-| [getDesKey](#getDesKey) | DES_key_schedule | возвращает ключ шифрования |
-| [getNumberKeys](#getNumberKeys) | number | возвращает кол-во ключей в хранилище |
+| [getDesKey](#getdeskey) | DES_key_schedule | возвращает ключ шифрования |
+| [getNumberKeys](#getnumberkeys) | number | возвращает кол-во ключей в хранилище |
 
 ### Методы:
 
 | Метод | Описание |
 |---|---|
-| [generateDesKey](#generateDesKey) | генерация ключа шифрования для алгоритма DES |
-| [clearCipherKeyManager](#clearCipherKeyManager) | очистка хранилища ключей |
+| [generateDesKey](#generatedeskey) | генерация ключа шифрования для алгоритма DES |
+| [clearCipherKeyManager](#clearcipherkeymanager) | очистка хранилища ключей |
 
 ### Конструктор:
 
