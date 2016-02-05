@@ -69,7 +69,7 @@
 
 ```
 cipher()
-cipher(сipherAlgorithm : string)
+cipher(сipherSuite : string)
 ```
 Конструктор класса шифрования/расшифрования. Если используется конструктор с параметром, то происходит инициализация контекста шифрования для указанного алгоритма.
 
@@ -84,7 +84,7 @@ var mode = cr.getMode() //Возвращает 'ECB'
 generateDesKey() 
 generateDesKey(numKey : number) 
 ```
-функция генерирует ключ и заносит его в массив keyManager[3]. В зависимости от используемого алгоритма в качестве параметра может использоваться один или три ключа. Функция generateDesKey() генерирует ключ и заполняет массив (заполнение осуществляется циклически с замещением). Параметр функции numKey позволяет указать номер ключа.
+функция генерирует ключ и заносит его в массив keyManager[3] (массив имеет тип DES_key_schedule). В зависимости от используемого алгоритма в качестве параметра может использоваться один или три ключа. Функция generateDesKey() генерирует ключ и заполняет массив (заполнение осуществляется циклически с замещением). Параметр функции numKey позволяет указать номер ключа. При внесении ключа в keyManager осуществляется его проверка на битность.
 
 ###Пример использования:
 ```
@@ -94,18 +94,36 @@ km = cr.generateDesKey(1)
 km = cr.generateDesKey(2)
 km = cr.generateDesKey(3)
 ```
+## getKeyFromKeyManager(numKey: number)
+```
+getKeyFromKeyManager() : DES_key_schedule
+getKeyFromKeyManager(numKey : number) : DES_key_schedule
+```
+функция возвращает ключ в виде структуры DES_key_schedule из массива менеджера ключей. При отсутствии параметра возвращается первый найденный ключ и -1 в случае пустого массива. При указании номера ключа возвращается ключ или -1, если он не был сгенерирован.
+
+## getNumberKeys()
+```
+getNumberKeys() : number
+```
+функция возвращает количество ключей из массива keyManager и 0 - в случае его пустоты.
+
+## clearKeyManager()
+```
+clearKeyManager() 
+```
+функция выполняет очистку менеджера ключей.
 
 ## setInitializationVector
 ```
 setInitializationVector(iv : DES_cblock) 
 ```
-функция устанавливает вектор инициализации.
+функция устанавливает вектор инициализации в контекст алгоритма шифрования.
 
 ## getInitializationVector
 ```
 getInitializationVector() : DES_cblock
 ```
-функция возвращает вектор инициализации.
+функция возвращает вектор инициализации из контекста алгоритма шифрования.
 
 ## getInitializationVectorLength
 ```
@@ -113,11 +131,11 @@ getInitializationVectorLength() : number
 ```
 функция возвращает размер вектора инициализации, устанавливаемый функцией  setInitializationVector.
 
-## getState
+## setCipherSuite
 ```
-getState() : number
+setCipherSuite(сipherSuite : string) 
 ```
-функция возвращает состояние инициализации: 0 - UNINITIALIZED, 1 - ENCRYPT, 2 - DECRYPT.
+функция производит инициализацию контекста шифрования для указанного алгоритма. сipherAlgorithm - наименование алгоритма и режима.
 
 ## getAlgorithm
 ```
