@@ -14,14 +14,14 @@
   | DES | des-cfb1 | inBuffer, outBuffer, lengthBlock, desKey, ivec, num |
   | DES | des-cfb8 | inBuffer, outBuffer, lengthBlock, desKey, ivec, num |
   | DES | des-cfb64 | inBuffer, outBuffer, lengthBlock, desKey, ivec, num |
-  | DES | des-ede-cfb64 | inBuffer, outBuffer, lengthBlock, desKey1 , desKey2, desKey2, ivec, num |
+  | DES | des-ede-cfb64 | inBuffer, outBuffer, lengthBlock, desKey, ivec, num |
   | DES | des-ede3-cfb1 | inBuffer, outBuffer, lengthBlock, desKey1 , desKey2, desKey2, ivec, num |
   | DES | des-ede3-cfb8 | inBuffer, outBuffer, lengthBlock, desKey1 , desKey2, desKey2, ivec, num |
   | DES | des-ede3-cfb64 | inBuffer, outBuffer, lengthBlock, desKey1 , desKey2, desKey2, ivec, num |
   | DES | des-ofb | inBuffer, outBuffer, lengthBlock, ivec, num |
   | DES | des-ede3-ofb | inBuffer, outBuffer, lengthBlock, desKey1, desKey2, desKey3, ivec, num |
-  | DES | des-cbc | inBuffer, outBuffer, lengthBlock, desKey1, ivec |
-  | DES | des-ede-cbc | inBuffer, outBuffer, lengthBlock, desKey1, ivec |
+  | DES | des-cbc | inBuffer, outBuffer, lengthBlock, desKey, ivec |
+  | DES | des-ede-cbc | inBuffer, outBuffer, lengthBlock, desKey, ivec |
   | DES | des-ede3-cbc | inBuffer, outBuffer, lengthBlock, desKey1, desKey2, desKey3, ivec |
 
   Параметры:
@@ -31,6 +31,12 @@
       desKey (desKey1, desKey2, desKey3) : DES_key_schedule - ключи шифрования,
       ivec : DES_cblock - вектор инициализации,
       num : number - число используемых байт последнего блока для шифрования.
+
+  Режимы:
+      ECB - режим электронной шифровальной книги Electronic Codebook Mode.
+      CBC - режим сцепления шифрованных блоков Cipher Block Chaining Mode.
+      CFB - режим шифрованной обратной связи Cipher Feedback Mode.
+      OFB - режим обратной связи по выходу Output Feedback Mode.
 
 - Ассиметричное шифрование.
 
@@ -61,8 +67,18 @@
 
 ```
 cipher()
-cipher(CipherSuite : string)
+cipher(сipherAlgorithm : string)
 ```
+Конструктор класса шифрования/расшифрования. Если используется конструктор с параметром, то происходит инициализация контекста шифрования для указанного алгоритма.
+
+####Пример использования:
+
+```
+var cr = new trusted.Pki.cipher('des-ede-ecb')
+var alg = cr.getAlgorithm() //Возвращает 'DES'
+var mode = cr.getMode() //Возвращает 'ECB'
+```
+
 
 ## setInitializationVector
 ```
