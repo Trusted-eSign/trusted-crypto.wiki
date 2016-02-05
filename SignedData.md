@@ -96,6 +96,20 @@ __Результат:__
 
 Коллекция подписчиков [SignerCollection](SignerCollection)
 
+__Пример:__
+
+```
+var trusted = require("trusted-crypto");
+
+var cms = trusted.cms.SignedData.load("sigdoc.sig", trusted.DataFormat.PEM);
+console.log(cms.isDetached()); // true
+var signers = cms.signers();
+for (var i = 0; i < signers.length; i++){           
+    var signer = signers.items(i);
+    console.log("Signer digest name:", signer.digestAlgorithm.name); // Signer digest name: sha1
+}       
+```
+
 ## load
 
 Чтение подписи из файла
