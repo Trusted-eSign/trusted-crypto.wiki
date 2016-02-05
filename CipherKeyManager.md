@@ -47,13 +47,13 @@ getDesKey(numKey : number) : DES_key_schedule
 ```
 функция возвращает ключ в виде структуры DES_key_schedule из хранилища ключей. При отсутствии параметра возвращается первый найденный ключ и -1 в случае пустого массива. При указании номера ключа возвращается ключ или -1, если он не был сгенерирован.
 
-## getNumberKeys()
+## getNumberKeys
 ```
 getNumberKeys() : number
 ```
 функция возвращает количество ключей из массива keyManager и 0 - в случае его пустоты.
 
-## clearCipherKeyManager()
+## clearCipherKeyManager
 ```
 clearCipherKeyManager() 
 ```
