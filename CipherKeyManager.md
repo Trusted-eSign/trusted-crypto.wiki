@@ -40,7 +40,7 @@ km.generateDesKey(1)
 km.generateDesKey(2)
 km.generateDesKey(3)
 ```
-## getDesKey(numKey: number)
+## getDesKey
 ```
 getDesKey() : DES_key_schedule
 getDesKey(numKey : number) : DES_key_schedule
