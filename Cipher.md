@@ -56,6 +56,8 @@
 
 | Метод | Описание |
 |---|---|
+| [generateDesKey](#generateDesKey) | генерация ключа шифрования |
+| [checkDesKey](#checkDesKey) | проверка сложности ключа |
 | [encrypt](#encrypt) | шифрование |
 | [decrypt](#decrypt) | дешифрование |
 | [setInitializationVector](#setInitializationVector) | устанавливает вектор инициализации |
@@ -71,14 +73,27 @@ cipher(сipherAlgorithm : string)
 ```
 Конструктор класса шифрования/расшифрования. Если используется конструктор с параметром, то происходит инициализация контекста шифрования для указанного алгоритма.
 
-####Пример использования:
-
+###Пример использования:
 ```
 var cr = new trusted.Pki.cipher('des-ede-ecb')
 var alg = cr.getAlgorithm() //Возвращает 'DES'
 var mode = cr.getMode() //Возвращает 'ECB'
 ```
+## generateDesKey
+```
+generateDesKey() 
+generateDesKey(numKey : number) 
+```
+функция генерирует ключ и заносит его в массив keyManager[3]. В зависимости от используемого алгоритма в качестве параметра может использоваться один или три ключа. Функция generateDesKey() генерирует ключ и заполняет массив (заполнение осуществляется циклически с замещением). Параметр функции numKey позволяет указать номер ключа.
 
+###Пример использования:
+```
+var cr = new trusted.Pki.cipher('des-ede-ecb')
+var km = new keyManager()
+km = cr.generateDesKey(1)
+km = cr.generateDesKey(2)
+km = cr.generateDesKey(3)
+```
 
 ## setInitializationVector
 ```
