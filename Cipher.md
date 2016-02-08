@@ -108,6 +108,12 @@ getAlgorithm() : string
 ```
 функция возвращает алгоритм шифрования. Например, "DES".
 
+## setAlgorithm
+```
+setAlgorithm(chipherAlgorithm : string) 
+```
+функция устанавливает алгоритм шифрования. Например, "DES".
+
 ## getMode
 ```
 getMode() : string
