@@ -52,6 +52,37 @@ getDesKey(numKey : number) : DES_key_schedule
 ```
 функция возвращает ключ в виде структуры DES_key_schedule из хранилища ключей. При отсутствии параметра возвращается первый найденный ключ и -1 в случае пустого массива. При указании номера ключа возвращается ключ или -1, если он не был сгенерирован.
 
+## setDesKey
+```
+setDesKey(desKey : DES_key_schedule) 
+setDesKey(desKey : DES_key_schedule, numKey : number) 
+```
+функция устанавливает ключ формата DES_key_schedule в хранилище.
+
+## getAesPubKey
+```
+getAesPubKey() : AES_Key
+```
+функция возвращает публичный ключ формата AES_Key из хранилища.
+
+## getAesPrivKey
+```
+getAesPrivKey() : AES_Key
+```
+функция возвращает приватный ключ формата AES_Key из хранилища.
+
+## setAesPubKey
+```
+setAesPubKey(aesKey : AES_Key)
+```
+функция устанавливает публичный ключ формата AES_Key в хранилище.
+
+## setAesPrivKey
+```
+setAesPrivKey(aesKey : AES_Key)
+```
+функция устанавливает приватный ключ формата AES_Key в хранилище.
+
 ## getNumberKeys
 ```
 getNumberKeys() : number
