@@ -40,14 +40,23 @@
 
 - Ассиметричное шифрование.
 
-| Алгоритм | Наименование режима | Параметры |
+  | Алгоритм | Наименование режима | Параметры |
   |---|---|---|
   | AES | aes-ecb | inBuffer, outBuffer, aesKey |
   | AES | aes-cbc | inBuffer, outBuffer, aesKey |
-  | AES | aes-cfb1 | inBuffer, outBuffer, length, aesKey |
-  | AES | aes-cfb8 | inBuffer, outBuffer, length, aesKey |
-  | AES | aes-cfb128 | inBuffer, outBuffer, length, aesKey |
-  | AES | aes-ofb128 | inBuffer, outBuffer, length, aesKey, ivec, num |
+  | AES | aes-cfb1 | inBuffer, outBuffer, lengthBlock , aesKey |
+  | AES | aes-cfb8 | inBuffer, outBuffer, lengthBlock , aesKey |
+  | AES | aes-cfb128 | inBuffer, outBuffer, lengthBlock , aesKey |
+  | AES | aes-ofb128 | inBuffer, outBuffer, lengthBlock , aesKey, ivec, num |
+
+ Параметры:
+      inBuffer : Buffer - входной буфер шифруемых данных,
+      outBuffer : Buffer - выходной буфер с зашифрованными данными,
+      lengthBlock : number - размер данных для шифрования,
+      desKey (desKey1, desKey2, desKey3) : DES_key_schedule - ключи шифрования,
+      ivec : string - вектор инициализации,
+      num : number - число используемых байт последнего блока для шифрования.
+
 
 ### Свойства:
 
