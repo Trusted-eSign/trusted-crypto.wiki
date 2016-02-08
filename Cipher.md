@@ -45,11 +45,11 @@
 
 | Название | Тип | Описание |
 |---|---|---|
-| [getInitializationVector](#getInitializationVector) | DES_cblock | возвращает вектор инициализации |
-| [getInitializationVectorLength](#getInitializationVectorLength) | number | возвращает размер вектора инициализации |
-| [getState](#getState) | string | возвращает состояние инициализации |
-| [getAlgorithm](#getAlgorithm) | string | возвращает алгоритм шифрования |
-| [getMode](#getMode) | string | возвращает режим шифрования |
+| [getInitializationVector](#getinitializationvector) | DES_cblock | возвращает вектор инициализации |
+| [getInitializationVectorLength](#getinitializationvectorlength) | number | возвращает размер вектора инициализации |
+| [getState](#getstate) | string | возвращает состояние инициализации |
+| [getAlgorithm](#getalgorithm) | string | возвращает алгоритм шифрования |
+| [getMode](#getmode) | string | возвращает режим шифрования |
 
 
 ### Методы:
@@ -58,9 +58,9 @@
 |---|---|
 | [encrypt](#encrypt) | шифрование |
 | [decrypt](#decrypt) | дешифрование |
-| [setInitializationVector](#setInitializationVector) | устанавливает вектор инициализации |
-| [setAlgorithm](#setAlgorithm) | устанавливает алгоритм шифрования |
-| [setMode](#setMode) | устанавливает режим шифрования |
+| [setInitializationVector](#setinitializationvector) | устанавливает вектор инициализации |
+| [setAlgorithm](#setalgorithm) | устанавливает алгоритм шифрования |
+| [setMode](#setmode) | устанавливает режим шифрования |
 
 
 ### Конструктор:
