@@ -40,6 +40,14 @@
 
 - Ассиметричное шифрование.
 
+| Алгоритм | Наименование режима | Параметры |
+  |---|---|---|
+  | AES | aes-ecb | inBuffer, outBuffer, aesKey |
+  | AES | aes-cbc | inBuffer, outBuffer, aesKey |
+  | AES | aes-cfb1 | inBuffer, outBuffer, length, aesKey |
+  | AES | aes-cfb8 | inBuffer, outBuffer, length, aesKey |
+  | AES | aes-cfb128 | inBuffer, outBuffer, length, aesKey |
+  | AES | aes-ofb128 | inBuffer, outBuffer, length, aesKey, ivec, num |
 
 ### Свойства:
 
