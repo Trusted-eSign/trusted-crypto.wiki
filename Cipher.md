@@ -38,6 +38,29 @@
       CFB - режим шифрованной обратной связи Cipher Feedback Mode.
       OFB - режим обратной связи по выходу Output Feedback Mode.
 
+
+  | Алгоритм | Наименование режима | Параметры |
+  |---|---|---|
+  | Blowfish | bf-ecb | inBuffer, outBuffer, bfKey |
+  | Blowfish | bf-cbc | inBuffer, outBuffer, lengthBlock, bfKey, ivec |
+  | Blowfish | bf-cfb64 | inBuffer, outBuffer, lengthBlock, bfKey, ivec, num |
+  | Blowfish | bf-ofb64 | inBuffer, outBuffer, lengthBlock, bfKey, ivec, num |
+
+ Параметры:
+      inBuffer : Buffer - входной буфер шифруемых данных,
+      outBuffer : Buffer - выходной буфер с зашифрованными данными,
+      lengthBlock : number - размер данных для шифрования,
+      bfKey : BF_KEY - ключ шифрования,
+      ivec : string - вектор инициализации,
+      num : number - число используемых байт последнего блока для шифрования.
+
+  Режимы:
+      ECB - режим электронной шифровальной книги Electronic Codebook Mode.
+      CBC - режим сцепления шифрованных блоков Cipher Block Chaining Mode.
+      CFB - режим шифрованной обратной связи Cipher Feedback Mode.
+      OFB - режим обратной связи по выходу Output Feedback Mode.
+
+
 - Ассиметричное шифрование.
 
   | Алгоритм | Наименование режима | Параметры |
@@ -53,10 +76,15 @@
       inBuffer : Buffer - входной буфер шифруемых данных,
       outBuffer : Buffer - выходной буфер с зашифрованными данными,
       lengthBlock : number - размер данных для шифрования,
-      desKey (desKey1, desKey2, desKey3) : DES_key_schedule - ключи шифрования,
+      aesKey : AES_Key - ключи шифрования,
       ivec : string - вектор инициализации,
       num : number - число используемых байт последнего блока для шифрования.
 
+  Режимы:
+      ECB - режим электронной шифровальной книги Electronic Codebook Mode.
+      CBC - режим сцепления шифрованных блоков Cipher Block Chaining Mode.
+      CFB - режим шифрованной обратной связи Cipher Feedback Mode.
+      OFB - режим обратной связи по выходу Output Feedback Mode.
 
 ### Свойства:
 
