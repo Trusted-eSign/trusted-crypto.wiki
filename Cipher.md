@@ -56,14 +56,12 @@
 
 | Метод | Описание |
 |---|---|
-| [generateDesKey](#generateDesKey) | генерация ключа шифрования |
-| [checkDesKey](#checkDesKey) | проверка сложности ключа |
 | [encrypt](#encrypt) | шифрование |
 | [decrypt](#decrypt) | дешифрование |
 | [setInitializationVector](#setInitializationVector) | устанавливает вектор инициализации |
 | [setAlgorithm](#setAlgorithm) | устанавливает алгоритм шифрования |
 | [setMode](#setMode) | устанавливает режим шифрования |
-| [initCipher](#initCipher) | устанавливает режим шифрования |
+
 
 ### Конструктор:
 
