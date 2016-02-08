@@ -79,39 +79,6 @@ var cr = new trusted.Pki.cipher('des-ede-ecb')
 var alg = cr.getAlgorithm() //Возвращает 'DES'
 var mode = cr.getMode() //Возвращает 'ECB'
 ```
-## generateDesKey
-```
-generateDesKey() 
-generateDesKey(numKey : number) 
-```
-функция генерирует ключ и заносит его в массив cipherKeyManager (массив имеет тип DES_key_schedule). В зависимости от используемого алгоритма в качестве параметра может использоваться один или три ключа.  Функция generateDesKey() генерирует ключ и заполняет массив (заполнение осуществляется циклически с замещением). Параметр функции numKey позволяет указать номер ключа. При внесении ключа в keyManager осуществляется его проверка на битность.
-
-###Пример использования:
-```
-var cr = new trusted.Pki.cipher('des-ede-ecb')
-var km = new cipherKeyManager('ede3')
-km.generateDesKey(1)
-km.generateDesKey(2)
-km.generateDesKey(3)
-```
-## getKeyFromKeyManager(numKey: number)
-```
-getKeyFromKeyManager() : DES_key_schedule
-getKeyFromKeyManager(numKey : number) : DES_key_schedule
-```
-функция возвращает ключ в виде структуры DES_key_schedule из массива менеджера ключей. При отсутствии параметра возвращается первый найденный ключ и -1 в случае пустого массива. При указании номера ключа возвращается ключ или -1, если он не был сгенерирован.
-
-## getNumberKeys()
-```
-getNumberKeys() : number
-```
-функция возвращает количество ключей из массива keyManager и 0 - в случае его пустоты.
-
-## clearKeyManager()
-```
-clearKeyManager() 
-```
-функция выполняет очистку менеджера ключей.
 
 ## setInitializationVector
 ```
@@ -168,8 +135,7 @@ var km = new keyManager('ede3')
 km.generateDesKey(1)
 km.generateDesKey(2)
 km.generateDesKey(3)
-
-
+encrypt(inBuffer, outBuffer)
 ```
 
 
