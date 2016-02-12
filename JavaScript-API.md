@@ -8,8 +8,7 @@
 
 - [Algorithm](Algorithm)
 - [Oid](Oid)
-- [Certificate](Certificate)
-- [CertificateCollection](CertificateCollection)
+- [Certificate](Certificate) | [CertificateCollection](CertificateCollection)
 - [X500Name](X500Name)
 - [Attribute](Attribute)
 - [AttributeValueCollection](AttributeValueCollection)
