@@ -2,6 +2,7 @@
 
 - [SignedData](SignedData) | [Signer](Signer) | [SignerCollection](SignerCollection) | [SignerAttributeCollection](SignerAttributeCollection)
 - [Cipher](Cipher) | [CipherKeyManager](CipherKeyManager) 
+- [Chain](Chain) 
 
 ## Модуль PKI
 
