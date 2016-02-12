@@ -30,6 +30,11 @@
 | [import](#import)(Buffer, DataFormat) | чтение сертификата из памяти |
 | [save](#save)(string, DataFormat) | сохранение сертификата в файл |
 | [export](#export)(DataFormat) | сохранение сертификата в память |
+| [unixTimeToFileTime](#unixtimetofiletime)(t : __time64_t, pft : _FILETIME ) | преобразование времени UNIX в структуру FILETIME |
+| [verifyCertTime](#verifycerttime)(_FILETIME pft) | проверка сертификата относительно времени действия |
+| [CheckRevocation](#сheckrevocation)(pvdType :  string) | проверка сертификата списка отзыва |
+
+
 
 ### Конструктор:
 
