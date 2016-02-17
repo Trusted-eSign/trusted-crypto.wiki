@@ -6,7 +6,7 @@
 
 ## Модуль PKI
 
-- [Chain](Chain) 
+- [_Chain_](Chain) 
 - [Algorithm](Algorithm)
 - [Oid](Oid)
 - [Certificate](Certificate) | [CertificateCollection](CertificateCollection)
