@@ -1,5 +1,5 @@
-# Планируемый функционал модуля trustred-crypto
+# Описание SDK Trustred Crypto
 
-### [Реализация JavaScript (API)](https://github.com/Digt/trusted-crypto/wiki/JavaScript-API)
+### [Реализация JavaScript (C++)](https://github.com/Digt/trusted-crypto/wiki/JavaScript-API)
 
-### [Реализация С++ (API)](https://github.com/Digt/trusted-crypto/wiki/C---API)
+
