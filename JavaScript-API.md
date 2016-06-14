@@ -1,10 +1,10 @@
-## Модуль CMS:
+## CMS:
 
 - [SignedData](SignedData) | [Signer](Signer) | [SignerCollection](SignerCollection) | [SignerAttributeCollection](SignerAttributeCollection)
 - [Cipher](Cipher) | [CipherKeyManager](CipherKeyManager) 
 
 
-## Модуль PKI
+## PKI
 
 - [_Chain_](Chain) 
 - [Algorithm](Algorithm)
@@ -20,5 +20,5 @@
 - [Класс TSP](TSP)
 - [Класс CADES](CADES)
 
-## Модуль CertStore
+## CertStore
 - [Класс CertStore](CertStore) | [Класс ProviderSystem](ProviderSystem)
