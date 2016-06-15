@@ -1,1 +1,58 @@
-1
+# Класс Signer
+
+```
+class Signer : SSLObject
+```
+
+### Свойства:
+
+| Свойство| Описание |
+|---|---|
+| Handle<[SignerAttributeCollection](#SignerAttributeCollection)> [signedAttributes](#signedAttributes)()| Возвращает коллекцию подписанных атрибутов |
+| Handle<Attribute> signedAttributes(int index) | Возвращает подписанный атрибут по индексу index |
+| Handle<Attribute> signedAttributes(int index, int location) | Возвращает подписанный атрибут по индексу index |
+| Handle<Attribute> signedAttributes(Handle<OID> oid) | Возвращает подписанный атрибут по идентификатору oid |
+| Handle<Attribute> signedAttributes(Handle<OID> oid, int location) | Возвращает подписанный атрибут по идентификатору oid |
+| Handle<SignerAttributeCollection> unsignedAttributes() | Возвращает коллекцию неподписанных атрибутов |
+| Handle<Attribute> unsignedAttributes(int index) | Возвращает неподписанный атрибут по индексу index |
+| Handle<Attribute> unsignedAttributes(int index, int location) | Возвращает неподписанный атрибут по индексу index |
+| Handle<Attribute> unsignedAttributes(Handle<OID> oid) | Возвращает неподписанный атрибут по идентификатору oid |
+| Handle<Attribute> unsignedAttributes(Handle<OID> oid, int location) | Возвращает неподписанный атрибут по идентификатору oid |
+
+### Методы:
+
+| Метод | Описание |
+|---|---|
+| void setCertificate(Handle<Certificate> cert) | Установка сертификата подписчика |
+| Handle<Certificate> getCertificate() | Получение сертификата подписчика |
+| Handle<std::string> getSignature() | Получение подписи из CMS-пакета |
+| Handle<Algorithm> getSignatureAlgorithm() | Получение алгоритма подписи |
+| Handle<Algorithm> getDigestAlgorithm() | Получение алгоритма операции хэширования |
+| void sign() | Создание подписи | 
+| bool verify() | Проверка подписи |
+| bool verify(Handle<Bio> content) | Проверка подписи  |
+| Handle<CertificateId> getCertificateId() | Получение серийного номера сертификата подписчика |
+
+## signedAttributes
+
+возвращает коллекцию подписанных атрибутов
+
+```
+signedAttributes(): SignerAttributeCollection
+```
+
+__Результат:__
+
+Коллекция атрибутов [SignerAttributeCollection](SignerAttributeCollection)
+
+## unsignedAttributes
+
+возвращает коллекцию неподписанных атрибутов
+
+```
+unsignedAttributes(): SignerAttributeCollection
+```
+
+__Результат:__
+
+Коллекция атрибутов [SignerAttributeCollection](SignerAttributeCollection)
