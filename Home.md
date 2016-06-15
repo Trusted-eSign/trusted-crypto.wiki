@@ -5,6 +5,6 @@
 - PKI - выполнение операций с сертификатами и ключами.
 - STORE - организация работы с хранилищами. 
 
-### [Реализация JavaScript (C++)](https://github.com/Digt/trusted-crypto/wiki/JavaScript-API)
-
+### [Верхнеуровневая реализация API JavaScript](https://github.com/Digt/trusted-crypto/wiki/JavaScript-API)
+### [Нижнеуровневая реализация API C++](https://github.com/Digt/trusted-crypto/wiki/C++-API)
 
