@@ -1,15 +1,15 @@
-# Класс Signer
+##### Класс Signer
 
 ```
 class Signer : SSLObject
 ```
 
-### Свойства:
+###### Свойства:
 
-| Свойство| Описание |
-|---|---|
-| Handle<[SignerAttributeCollection](#SignerAttributeCollection)> [signedAttributes](#signedAttributes)()| Возвращает коллекцию подписанных атрибутов |
-| Handle<[Attribute](#Attribute)> [signedAttributes](#signedAttributes)(int index) | Возвращает подписанный атрибут по индексу index |
+Свойство | Описание 
+---|---
+ Handle<[SignerAttributeCollection](#signerattributecollection)> [signedAttributes()](#signedattributes()) | Возвращает коллекцию подписанных атрибутов 
+| Handle<[Attribute](#Attribute)> [signedAttributes(int index)](#signedattributes(int index)) | Возвращает подписанный атрибут по индексу index |
 | Handle<[Attribute](#Attribute)> [signedAttributes](#signedAttributes)(int index, int location) | Возвращает подписанный атрибут по индексу index |
 | Handle<[Attribute](#Attribute)> [signedAttributes](#signedAttributes)(Handle<OID> oid) | Возвращает подписанный атрибут по идентификатору oid |
 | Handle<[Attribute](#Attribute)> [signedAttributes](#signedAttributes)(Handle<OID> oid, int location) | Возвращает подписанный атрибут по идентификатору oid |
@@ -33,17 +33,33 @@ class Signer : SSLObject
 | bool [verify](#verify)(Handle<Bio> content) | Проверка подписи контента из буфера content |
 | Handle<[CertificateId](#CertificateId)> [getCertificateId](#getCertificateId)() | Получение серийного номера сертификата подписчика |
 
-## signedAttributes
+## signedAttributes1[()]
 
 возвращает коллекцию подписанных атрибутов
 
 ```
-signedAttributes(): SignerAttributeCollection
+Handle<SignerAttributeCollection> signedAttributes()
 ```
 
 __Результат:__
 
-Коллекция атрибутов [SignerAttributeCollection](SignerAttributeCollection)
+Коллекция атрибутов [SignerAttributeCollection](SignerAttributeCollection (C plus plus))
+
+## signedAttributes2[(int index)]
+
+возвращает коллекцию подписанных атрибутов
+
+```
+Handle<SignerAttributeCollection> signedAttributes()
+```
+
+__Результат:__
+
+Коллекция атрибутов [SignerAttributeCollection](SignerAttributeCollection (C plus plus))
+
+
+
+
 
 ## unsignedAttributes
 
