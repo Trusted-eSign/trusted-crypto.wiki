@@ -9,29 +9,29 @@ class Signer : SSLObject
 | Свойство| Описание |
 |---|---|
 | Handle<[SignerAttributeCollection](#SignerAttributeCollection)> [signedAttributes](#signedAttributes)()| Возвращает коллекцию подписанных атрибутов |
-| Handle<Attribute> signedAttributes(int index) | Возвращает подписанный атрибут по индексу index |
-| Handle<Attribute> signedAttributes(int index, int location) | Возвращает подписанный атрибут по индексу index |
-| Handle<Attribute> signedAttributes(Handle<OID> oid) | Возвращает подписанный атрибут по идентификатору oid |
-| Handle<Attribute> signedAttributes(Handle<OID> oid, int location) | Возвращает подписанный атрибут по идентификатору oid |
-| Handle<SignerAttributeCollection> unsignedAttributes() | Возвращает коллекцию неподписанных атрибутов |
-| Handle<Attribute> unsignedAttributes(int index) | Возвращает неподписанный атрибут по индексу index |
-| Handle<Attribute> unsignedAttributes(int index, int location) | Возвращает неподписанный атрибут по индексу index |
-| Handle<Attribute> unsignedAttributes(Handle<OID> oid) | Возвращает неподписанный атрибут по идентификатору oid |
-| Handle<Attribute> unsignedAttributes(Handle<OID> oid, int location) | Возвращает неподписанный атрибут по идентификатору oid |
+| Handle<[Attribute](#Attribute)> [signedAttributes](#signedAttributes)(int index) | Возвращает подписанный атрибут по индексу index |
+| Handle<[Attribute](#Attribute)> [signedAttributes](#signedAttributes)(int index, int location) | Возвращает подписанный атрибут по индексу index |
+| Handle<[Attribute](#Attribute)> [signedAttributes](#signedAttributes)(Handle<OID> oid) | Возвращает подписанный атрибут по идентификатору oid |
+| Handle<[Attribute](#Attribute)> [signedAttributes](#signedAttributes)(Handle<OID> oid, int location) | Возвращает подписанный атрибут по идентификатору oid |
+| Handle<[SignerAttributeCollection](#SignerAttributeCollection)> unsignedAttributes() | Возвращает коллекцию неподписанных атрибутов |
+| Handle<Attribute> [unsignedAttributes](#unsignedAttributes)(int index) | Возвращает неподписанный атрибут по индексу index |
+| Handle<[Attribute](#Attribute)> [unsignedAttributes](#unsignedAttributes)(int index, int location) | Возвращает неподписанный атрибут по индексу index |
+| Handle<[Attribute](#Attribute)> [unsignedAttributes](#unsignedAttributes)(Handle<OID> oid) | Возвращает неподписанный атрибут по идентификатору oid |
+| Handle<[Attribute](#Attribute)> [unsignedAttributes](#unsignedAttributes)(Handle<OID> oid, int location) | Возвращает неподписанный атрибут по идентификатору oid |
 
 ### Методы:
 
 | Метод | Описание |
 |---|---|
-| void setCertificate(Handle<Certificate> cert) | Установка сертификата подписчика |
-| Handle<Certificate> getCertificate() | Получение сертификата подписчика |
-| Handle<std::string> getSignature() | Получение подписи из CMS-пакета |
-| Handle<Algorithm> getSignatureAlgorithm() | Получение алгоритма подписи |
-| Handle<Algorithm> getDigestAlgorithm() | Получение алгоритма операции хэширования |
-| void sign() | Создание подписи | 
-| bool verify() | Проверка подписи |
-| bool verify(Handle<Bio> content) | Проверка подписи  |
-| Handle<CertificateId> getCertificateId() | Получение серийного номера сертификата подписчика |
+| void [setCertificate](#setCertificate)(Handle<[Certificate](#Certificate)> cert) | Установка сертификата подписчика |
+| Handle<[Certificate](#Certificate)> [getCertificate](#getCertificate)() | Получение сертификата подписчика |
+| Handle<std::string> [getSignature](#getSignature)() | Получение подписи из CMS-пакета |
+| Handle<Algorithm> [getSignatureAlgorithm](#getSignatureAlgorithm)() | Получение алгоритма подписи |
+| Handle<Algorithm> [getDigestAlgorithm](#getDigestAlgorithm)() | Получение алгоритма операции хэширования |
+| void [sign](#sign)() | Создание подписи | 
+| bool [verify](#verify)() | Проверка подписи |
+| bool [verify](#verify)(Handle<Bio> content) | Проверка подписи контента из буфера content |
+| Handle<[CertificateId](#CertificateId)> [getCertificateId](#getCertificateId)() | Получение серийного номера сертификата подписчика |
 
 ## signedAttributes
 
